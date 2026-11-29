@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/HUD.gd" id="1_script"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="PrototypeNote" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 24.0
+offset_right = 900.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 22
+text = "结构预览 · 方向键移动 · 浅色为玩家，暗红色为怪物占位"
+
+[node name="InventorySlots" type="HBoxContainer" parent="."]
+offset_left = 32.0
+offset_top = 640.0
+offset_right = 550.0
+offset_bottom = 696.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="LeftHand" type="Button" parent="InventorySlots"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+disabled = true
+text = "左手"
+
+[node name="RightHand" type="Button" parent="InventorySlots"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+disabled = true
+text = "右手"
+
+[node name="PocketA" type="Button" parent="InventorySlots"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+disabled = true
+text = "口袋 A"
+
+[node name="PocketB" type="Button" parent="InventorySlots"]
+custom_minimum_size = Vector2(110, 48)
+layout_mode = 2
+disabled = true
+text = "口袋 B"
+
+[node name="InteractionPrompt" type="Label" parent="."]
+visible = false
+offset_left = 400.0
+offset_top = 570.0
+offset_right = 880.0
+offset_bottom = 620.0
+horizontal_alignment = 1
+
+[node name="InteractionProgress" type="ProgressBar" parent="."]
+visible = false
+offset_left = 490.0
+offset_top = 608.0
+offset_right = 790.0
+offset_bottom = 624.0
+show_percentage = false

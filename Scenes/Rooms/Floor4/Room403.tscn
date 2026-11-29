@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+
+[node name="Room403" instance=ExtResource("1_base")]
+room_id = &"room403"
+display_name = "403 · 醒来的房间"
+floor_number = 4
+
+[node name="RoomLabel" parent="Background"]
+text = "403 · 醒来的房间"
+
+[node name="Bed" type="Polygon2D" parent="Props"]
+position = Vector2(350, 465)
+polygon = PackedVector2Array(0, 0, 220, 0, 220, 75, 0, 75)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="BedsideTable" type="Polygon2D" parent="Props"]
+position = Vector2(610, 465)
+polygon = PackedVector2Array(0, 0, 75, 0, 75, 75, 0, 75)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="BedsheetSpawn" type="Marker2D" parent="Items"]
+position = Vector2(350, 480)
+
+[node name="PeepholePoint" type="Marker2D" parent="Interactables"]
+position = Vector2(300, 490)
+
+[node name="BedHideSpotPoint" type="Marker2D" parent="Interactables"]
+position = Vector2(480, 490)
+

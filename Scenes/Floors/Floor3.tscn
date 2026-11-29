@@ -1,0 +1,160 @@
+[gd_scene load_steps=7 format=3 uid="uid://bliqgwccti4wx"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/Room301.tscn" id="Room_Room301"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/CleaningRoom.tscn" id="Room_CleaningRoom"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/StaffRoom.tscn" id="Room_StaffRoom"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/DiningRoom.tscn" id="Room_DiningRoom"]
+
+[sub_resource type="RectangleShape2D" id="Shape_ground"]
+size = Vector2(1280, 40)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(40, 540)
+
+[node name="Floor3" type="Node2D" unique_id=1446651870]
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Backdrop" type="Polygon2D" parent="Background"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.16, 0.14, 0.17, 1)
+
+[node name="FloorLabel" type="Label" parent="Background"]
+offset_left = 64.0
+offset_top = 170.0
+offset_right = 900.0
+offset_bottom = 220.0
+theme_override_colors/font_color = Color(0.65, 0.65, 0.65, 1)
+theme_override_font_sizes/font_size = 28
+text = "3F · 资源房 / 陷阱走廊"
+
+[node name="Geometry" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="Geometry"]
+position = Vector2(640, 560)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="Visual" type="Polygon2D" parent="Geometry/Ground"]
+polygon = PackedVector2Array(-640, -20, 640, -20, 640, 20, -640, 20)
+color = Color(0.28, 0.29, 0.31, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(-20, 270)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+shape = SubResource("Shape_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="Geometry"]
+position = Vector2(1300, 270)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+shape = SubResource("Shape_wall")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Room301" parent="Rooms" instance=ExtResource("Room_Room301")]
+position = Vector2(1600, 0)
+
+[node name="CleaningRoom" parent="Rooms" instance=ExtResource("Room_CleaningRoom")]
+position = Vector2(2800, 0)
+
+[node name="StaffRoom" parent="Rooms" instance=ExtResource("Room_StaffRoom")]
+position = Vector2(4000, 0)
+
+[node name="DiningRoom" parent="Rooms" instance=ExtResource("Room_DiningRoom")]
+position = Vector2(5200, 0)
+
+[node name="Interactables" type="Node2D" parent="."]
+
+[node name="Items" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="PlayerSpawn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(240, 510)
+
+[node name="MonsterSpawn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1020, 480)
+
+[node name="Transitions" type="Node2D" parent="."]
+
+[node name="Room301Door" type="Marker2D" parent="Transitions"]
+position = Vector2(180, 510)
+metadata/target_room = "room301"
+
+[node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room301Door"]
+polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
+color = Color(0.25, 0.27, 0.3, 1)
+
+[node name="DoorLabel" type="Label" parent="Transitions/Room301Door"]
+offset_left = -50.0
+offset_top = -145.0
+offset_right = 170.0
+offset_bottom = -112.0
+text = "301 · 资源房"
+
+[node name="CleaningRoomDoor" type="Marker2D" parent="Transitions"]
+position = Vector2(430, 510)
+metadata/target_room = "cleaningroom"
+
+[node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/CleaningRoomDoor"]
+polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
+color = Color(0.25, 0.27, 0.3, 1)
+
+[node name="DoorLabel" type="Label" parent="Transitions/CleaningRoomDoor"]
+offset_left = -50.0
+offset_top = -145.0
+offset_right = 170.0
+offset_bottom = -112.0
+text = "清洁间"
+
+[node name="StaffRoomDoor" type="Marker2D" parent="Transitions"]
+position = Vector2(680, 510)
+metadata/target_room = "staffroom"
+
+[node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/StaffRoomDoor"]
+polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
+color = Color(0.25, 0.27, 0.3, 1)
+
+[node name="DoorLabel" type="Label" parent="Transitions/StaffRoomDoor"]
+offset_left = -50.0
+offset_top = -145.0
+offset_right = 170.0
+offset_bottom = -112.0
+text = "员工间"
+
+[node name="DiningRoomDoor" type="Marker2D" parent="Transitions"]
+position = Vector2(930, 510)
+metadata/target_room = "diningroom"
+
+[node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/DiningRoomDoor"]
+polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
+color = Color(0.25, 0.27, 0.3, 1)
+
+[node name="DoorLabel" type="Label" parent="Transitions/DiningRoomDoor"]
+offset_left = -50.0
+offset_top = -145.0
+offset_right = 170.0
+offset_bottom = -112.0
+text = "餐厅 · 诱导区域"
+
+[node name="StairArrival" type="Marker2D" parent="Transitions"]
+position = Vector2(1160, 510)
+
+[node name="PatrolPoints" type="Node2D" parent="."]
+
+[node name="PointA" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(500, 480)
+
+[node name="PointB" type="Marker2D" parent="PatrolPoints"]
+position = Vector2(1020, 480)
+
+[node name="Audio" type="Node2D" parent="."]

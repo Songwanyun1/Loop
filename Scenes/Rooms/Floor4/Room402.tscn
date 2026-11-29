@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+
+[node name="Room402" instance=ExtResource("1_base")]
+room_id = &"room402"
+display_name = "402 · 日历线索房"
+floor_number = 4
+
+[node name="RoomLabel" parent="Background"]
+text = "402 · 日历线索房"
+
+[node name="Bed" type="Polygon2D" parent="Props"]
+position = Vector2(300, 465)
+polygon = PackedVector2Array(0, 0, 210, 0, 210, 75, 0, 75)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="Calendar" type="Polygon2D" parent="Props"]
+position = Vector2(650, 230)
+polygon = PackedVector2Array(0, 0, 80, 0, 80, 100, 0, 100)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="BedsheetSpawn" type="Marker2D" parent="Items"]
+position = Vector2(350, 480)
+
+[node name="CalendarCluePoint" type="Marker2D" parent="Interactables"]
+position = Vector2(300, 490)
+

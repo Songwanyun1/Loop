@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+
+[node name="CleaningRoom" instance=ExtResource("1_base")]
+room_id = &"cleaningroom"
+display_name = "清洁间"
+floor_number = 3
+
+[node name="RoomLabel" parent="Background"]
+text = "清洁间"
+
+[node name="Shelf" type="Polygon2D" parent="Props"]
+position = Vector2(530, 300)
+polygon = PackedVector2Array(0, 0, 180, 0, 180, 240, 0, 240)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="MopHandleSpawn" type="Marker2D" parent="Items"]
+position = Vector2(350, 480)
+

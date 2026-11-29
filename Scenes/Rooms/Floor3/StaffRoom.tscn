@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+
+[node name="StaffRoom" instance=ExtResource("1_base")]
+room_id = &"staffroom"
+display_name = "员工间"
+floor_number = 3
+
+[node name="RoomLabel" parent="Background"]
+text = "员工间"
+
+[node name="Desk" type="Polygon2D" parent="Props"]
+position = Vector2(300, 460)
+polygon = PackedVector2Array(0, 0, 200, 0, 200, 80, 0, 80)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="Locker" type="Polygon2D" parent="Props"]
+position = Vector2(650, 320)
+polygon = PackedVector2Array(0, 0, 130, 0, 130, 220, 0, 220)
+color = Color(0.32, 0.34, 0.39, 1)
+
+[node name="KnifeSpawn" type="Marker2D" parent="Items"]
+position = Vector2(350, 480)
+
+[node name="CleaningKeySpawn" type="Marker2D" parent="Items"]
+position = Vector2(450, 480)
+
+[node name="CrowbarSpawn" type="Marker2D" parent="Items"]
+position = Vector2(550, 480)
+
