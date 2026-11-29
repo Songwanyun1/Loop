@@ -6,6 +6,10 @@ extends Area2D
 @export var prompt: String = "交互"
 
 
+func get_interaction_priority() -> int:
+	return 0
+
+
 func get_prompt(_player: Node) -> String:
 	return prompt
 

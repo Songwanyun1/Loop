@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/PrototypeAction.gd" id="1_action"]
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(50, 120)
+
+[node name="PrototypeAction" type="Area2D" groups=["interactables"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_action")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Shape")
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, -90, 24, -90, 24, 30, -24, 30)
+color = Color(0.32, 0.55, 0.55, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -140.0
+offset_right = 100.0
+offset_bottom = -90.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 17

@@ -33,7 +33,7 @@ position = Vector2(1020, 480)
 [node name="LoopController" type="Node" parent="." unique_id=1325854788 node_paths=PackedStringArray("player", "respawn_point")]
 script = ExtResource("8_loop")
 player = NodePath("../Player")
-respawn_point = NodePath("../Hotel/Floor4/SpawnPoints/PlayerSpawn")
+respawn_point = NodePath("../Hotel/Floor4/Rooms/Room403/SpawnPoints/PlayerSpawn")
 
 [node name="HUD" parent="." unique_id=632550209 instance=ExtResource("7_hud")]
 

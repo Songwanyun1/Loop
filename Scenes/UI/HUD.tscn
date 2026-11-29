@@ -13,6 +13,22 @@ offset_bottom = 64.0
 theme_override_font_sizes/font_size = 22
 text = "结构预览 · 方向键移动 · 浅色为玩家，暗红色为怪物占位"
 
+[node name="Objective" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 72.0
+offset_right = 1200.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 20
+
+[node name="Notice" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 110.0
+offset_right = 1200.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(1, 0.83, 0.55, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+
 [node name="InventorySlots" type="HBoxContainer" parent="."]
 offset_left = 32.0
 offset_top = 640.0
@@ -20,6 +36,15 @@ offset_right = 550.0
 offset_bottom = 696.0
 mouse_filter = 2
 theme_override_constants/separation = 12
+
+[node name="TestStatus" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 182.0
+offset_right = 1200.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.6, 0.85, 0.9, 1)
+text = "F9：开启不死亡验证模式  |  F10：模拟死亡，验证尸体与重生"
 
 [node name="LeftHand" type="Button" parent="InventorySlots"]
 custom_minimum_size = Vector2(110, 48)
@@ -60,3 +85,17 @@ offset_top = 608.0
 offset_right = 790.0
 offset_bottom = 624.0
 show_percentage = false
+
+[node name="Ending" type="ColorRect" parent="."]
+visible = false
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.04, 0.04, 0.06, 0.98)
+
+[node name="Text" type="Label" parent="Ending"]
+offset_left = 180.0
+offset_top = 160.0
+offset_right = 1100.0
+offset_bottom = 620.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
