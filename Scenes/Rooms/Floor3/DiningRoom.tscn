@@ -1,48 +1,5 @@
-[gd_scene load_steps=3 format=3]
-
-[ext_resource type="PackedScene" path="res://Scenes/World/PrototypeAction.tscn" id="Action"]
-
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
 
 [node name="DiningRoom" instance=ExtResource("1_base")]
-room_id = &"diningroom"
-display_name = "餐厅 · 诱导区域"
-floor_number = 3
-
-[node name="RoomLabel" parent="Background"]
-text = "餐厅 · 诱导区域"
-
-[node name="Table" type="Polygon2D" parent="Props"]
-position = Vector2(300, 440)
-polygon = PackedVector2Array(0, 0, 200, 0, 200, 100, 0, 100)
-color = Color(0.32, 0.34, 0.39, 1)
-
-[node name="TableB" type="Polygon2D" parent="Props"]
-position = Vector2(650, 440)
-polygon = PackedVector2Array(0, 0, 180, 0, 180, 100, 0, 100)
-color = Color(0.32, 0.34, 0.39, 1)
-
-[node name="BottleASpawn" type="Marker2D" parent="Items"]
-position = Vector2(350, 480)
-
-[node name="BottleBSpawn" type="Marker2D" parent="Items"]
-position = Vector2(450, 480)
-
-[node name="TableHideSpotPoint" type="Marker2D" parent="Interactables"]
-position = Vector2(300, 490)
-
-
-[node name="ReturnDiningRoom" parent="Interactables" instance=ExtResource("Action")]
-position = Vector2(80, 510)
-action = "portal"
-persistent_id = &"door_diningroom"
-prompt = "返回 3F 走廊"
-label_text = "返回 3F 走廊"
-target_anchor = NodePath("../../../../Interactables/EnterDiningRoom")
-arrival_offset = Vector2(65, 0)
-target_zone = &"floor3"
-target_title = "3F · 走廊"
-
-[node name="ExitToCorridor" parent="Transitions"]
-visible = false

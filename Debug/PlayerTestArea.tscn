@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Debug/PlayerTestArea.gd" id="1_area"]
+
+[sub_resource type="RectangleShape2D" id="Shape_floor"]
+size = Vector2(3264, 160)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall"]
+size = Vector2(32, 920)
+
+[node name="PlayerTestArea" type="Node2D"]
+script = ExtResource("1_area")
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(640, 600)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("Shape_floor")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-976, 60)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("Shape_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(2256, 60)
+collision_layer = 1
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("Shape_wall")
+
+[node name="StartLabel" type="Label" parent="."]
+offset_left = -100.0
+offset_top = 550.0
+offset_right = 100.0
+theme_override_colors/font_color = Color(0.55, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "起点 / 0 px"
+horizontal_alignment = 1
+
+[node name="DistanceLabel" type="Label" parent="."]
+offset_left = 540.0
+offset_top = 550.0
+offset_right = 740.0
+theme_override_colors/font_color = Color(0.55, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "640 px"
+horizontal_alignment = 1
+
+[node name="LeftLabel" type="Label" parent="."]
+offset_left = -924.0
+offset_top = 430.0
+theme_override_font_sizes/font_size = 20
+text = "左侧边墙"
+
+[node name="RightLabel" type="Label" parent="."]
+offset_left = 2060.0
+offset_top = 430.0
+theme_override_font_sizes/font_size = 20
+text = "右侧边墙"

@@ -1,19 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/World/Interactable.tscn" id="1_base"]
-[ext_resource type="Script" path="res://Scripts/Loop/Corpse.gd" id="2_script"]
+[ext_resource type="Script" path="res://Scripts/Loop/Corpse.gd" id="1"]
 
-[node name="Corpse" instance=ExtResource("1_base")]
-script = ExtResource("2_script")
-prompt = "搜索尸体"
-
-[node name="Placeholder" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-32, 10, 30, 10, 30, 27, -32, 27)
-color = Color(0.61, 0.48, 0.61, 1)
-
-[node name="Label" type="Label" parent="."]
-offset_left = -80.0
-offset_top = -55.0
-offset_right = 100.0
-offset_bottom = -25.0
-text = "上一轮的自己 [E]"
+[node name="Corpse" type="Area2D"]
+script = ExtResource("1")

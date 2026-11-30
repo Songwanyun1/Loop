@@ -1,16 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://Scripts/Interaction/Interactable.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/Interaction/Interactable.gd" id="1"]
 
-[sub_resource type="RectangleShape2D" id="Shape_interaction"]
-size = Vector2(80, 100)
-
-[node name="Interactable" type="Area2D" groups=["interactables"]]
-collision_layer = 4
-collision_mask = 0
-script = ExtResource("1_script")
-
-[node name="Visual" type="Sprite2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("Shape_interaction")
+[node name="Interactable" type="Area2D"]
+script = ExtResource("1")

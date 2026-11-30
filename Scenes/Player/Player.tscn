@@ -1,43 +1,30 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://d0xvlmxmhbyhd"]
 
-[ext_resource type="Script" path="res://Scripts/Player/Player.gd" id="1_player"]
-[ext_resource type="Script" path="res://Scripts/Items/Inventory.gd" id="2_inventory"]
+[ext_resource type="Script" uid="uid://btrhr1b0l6rjw" path="res://Scripts/Player/Player.gd" id="1"]
 
-[sub_resource type="CapsuleShape2D" id="Shape_body"]
+[sub_resource type="CapsuleShape2D" id="Capsule_player"]
 radius = 14.0
-height = 60.0
+height = 56.0
 
-[sub_resource type="CircleShape2D" id="Shape_interaction"]
-radius = 80.0
-
-[node name="Player" type="CharacterBody2D" groups=["player"]]
+[node name="Player" type="CharacterBody2D" unique_id=231543923]
 collision_layer = 2
 collision_mask = 1
-script = ExtResource("1_player")
+script = ExtResource("1")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="Visual" type="Node2D" parent="."]
 
-[node name="Placeholder" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-14, -30, 14, -30, 14, 30, -14, 30)
-color = Color(0.65, 0.83, 0.85, 1)
+[node name="Body" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(-10, -56, 10, -56, 14, -46, 14, -12, 9, 0, -9, 0, -14, -12, -14, -46)
+color = Color(0.25, 0.85, 0.78, 1)
+
+[node name="Facing" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(4, -43, 19, -37, 4, -31)
+color = Color(1, 0.8, 0.4, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("Shape_body")
-
-[node name="InteractionDetector" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector"]
-shape = SubResource("Shape_interaction")
-
-[node name="Inventory" type="Node" parent="."]
-script = ExtResource("2_inventory")
+position = Vector2(0, -28)
+shape = SubResource("Capsule_player")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, -90)
-position_smoothing_enabled = true
-limit_left = 0
-limit_top = 0
-limit_right = 1280
-limit_bottom = 720
+top_level = true
+process_callback = 0

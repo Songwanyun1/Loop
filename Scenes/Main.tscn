@@ -1,73 +1,18 @@
-[gd_scene format=3 uid="uid://b7e12rlnu81bm"]
+[gd_scene load_steps=5 format=3 uid="uid://b7e12rlnu81bm"]
 
-[ext_resource type="Script" uid="uid://b7w2amssqu5fa" path="res://Scripts/Core/Main.gd" id="1_main"]
-[ext_resource type="PackedScene" uid="uid://dcojfevamf3c5" path="res://Scenes/Floors/Floor4.tscn" id="2_floor4"]
-[ext_resource type="PackedScene" uid="uid://bliqgwccti4wx" path="res://Scenes/Floors/Floor3.tscn" id="3_floor3"]
-[ext_resource type="PackedScene" uid="uid://bki3ql0qlhvxk" path="res://Scenes/Floors/Floor2.tscn" id="4_floor2"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="5_player"]
-[ext_resource type="PackedScene" path="res://Scenes/Monster/Monster.tscn" id="6_monster"]
-[ext_resource type="PackedScene" path="res://Scenes/UI/HUD.tscn" id="7_hud"]
-[ext_resource type="Script" uid="uid://c8tj5cavsbsx1" path="res://Scripts/Loop/LoopController.gd" id="8_loop"]
+[ext_resource type="Script" path="res://Scripts/Core/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://Debug/PlayerTestArea.tscn" id="4_test"]
 
-[ext_resource type="Script" path="res://Scripts/World/WorldController.gd" id="sys_World"]
-[ext_resource type="Script" path="res://Scripts/Interaction/InteractionController.gd" id="sys_Interaction"]
-[ext_resource type="Script" path="res://Scripts/Items/ItemWorldController.gd" id="sys_Items"]
-[ext_resource type="Script" path="res://Scripts/Crafting/CraftingController.gd" id="sys_Crafting"]
-[ext_resource type="Script" path="res://Scripts/Mechanisms/EscapeController.gd" id="sys_Mechanisms"]
-
-[node name="Main" type="Node2D" unique_id=255189805]
+[node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="Hotel" type="Node2D" parent="." unique_id=1096499094]
+[node name="Hotel" type="Node2D" parent="."]
 
-[node name="Floor4" parent="Hotel" unique_id=1679815358 instance=ExtResource("2_floor4")]
+[node name="PlayerTestArea" parent="Hotel" instance=ExtResource("4_test")]
 
-[node name="Floor3" parent="Hotel" unique_id=2053917059 instance=ExtResource("3_floor3")]
-position = Vector2(0, 1000)
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 520)
 
-[node name="Floor2" parent="Hotel" unique_id=1411218852 instance=ExtResource("4_floor2")]
-position = Vector2(0, 2000)
-
-[node name="Player" parent="." unique_id=501391178 instance=ExtResource("5_player")]
-position = Vector2(240, 510)
-
-[node name="Monster" parent="." unique_id=1416158418 instance=ExtResource("6_monster")]
-position = Vector2(1020, 480)
-
-[node name="CorpseContainer" type="Node2D" parent="." unique_id=1654818057]
-
-[node name="LoopController" type="Node" parent="." unique_id=1325854788 node_paths=PackedStringArray("player", "respawn_point")]
-script = ExtResource("8_loop")
-player = NodePath("../Player")
-respawn_point = NodePath("../Hotel/Floor4/Rooms/Room403/SpawnPoints/PlayerSpawn")
-
-[node name="HUD" parent="." unique_id=632550209 instance=ExtResource("7_hud")]
-
-[node name="ScreenFade" type="CanvasLayer" parent="." unique_id=1632552960]
-layer = 10
-
-[node name="Fade" type="ColorRect" parent="ScreenFade" unique_id=153311730]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
-
-[node name="Systems" type="Node" parent="."]
-
-[node name="World" type="Node" parent="Systems"]
-script = ExtResource("sys_World")
-
-[node name="Interaction" type="Node" parent="Systems"]
-script = ExtResource("sys_Interaction")
-
-[node name="Items" type="Node" parent="Systems"]
-script = ExtResource("sys_Items")
-
-[node name="Crafting" type="Node" parent="Systems"]
-script = ExtResource("sys_Crafting")
-
-[node name="Mechanisms" type="Node" parent="Systems"]
-script = ExtResource("sys_Mechanisms")
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

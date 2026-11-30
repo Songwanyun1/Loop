@@ -1,20 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/World/Interactable.tscn" id="1_base"]
-[ext_resource type="Script" path="res://Scripts/Items/ItemPickup.gd" id="2_script"]
+[ext_resource type="Script" path="res://Scripts/Items/ItemPickup.gd" id="1"]
 
-[node name="ItemPickup" groups=["pickups"] instance=ExtResource("1_base")]
-script = ExtResource("2_script")
-prompt = "拾取"
-
-[node name="Placeholder" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-25, -8, 18, -8, 26, -25, 35, -21, 23, 6, -25, 6)
-color = Color(0.88, 0.76, 0.44, 1)
-
-[node name="Label" type="Label" parent="."]
-offset_left = -90.0
-offset_top = -65.0
-offset_right = 90.0
-offset_bottom = -30.0
-horizontal_alignment = 1
-text = "道具"
+[node name="ItemPickup" type="Area2D"]
+script = ExtResource("1")
