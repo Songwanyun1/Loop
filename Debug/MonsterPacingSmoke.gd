@@ -33,7 +33,7 @@ func run() -> void:
 	var state: Node = root.get_node("GameState")
 	monster.set_physics_process(false)
 	player.set_physics_process(false)
-	game.zone = &"floor4"
+	game.world.zone = &"floor4"
 	player.global_position = Vector2(800, 510)
 	monster.global_position = Vector2(800, 480)
 	monster.protect_entry()
@@ -72,10 +72,10 @@ func run() -> void:
 	check(not game.busy and state.loop_count == 1, "不死亡模式持续贴身十秒也不会触发重生")
 	await press_key(KEY_F10)
 	await create_timer(0.8).timeout
-	check(state.loop_count == 2 and game.zone == &"room403" and game.get_node("CorpseContainer").get_child_count() == 1, "不死亡模式下仍可按 F10 测试死亡尸体并回到 403")
+	check(state.loop_count == 2 and game.world.zone == &"room403" and game.get_node("CorpseContainer").get_child_count() == 1, "不死亡模式下仍可按 F10 测试死亡尸体并回到 403")
 	await press_key(KEY_F9)
 	check(monster.damage_enabled and monster.attack_grace > 0.0, "F9 恢复威胁并重新提供保护时间")
-	game.zone = &"floor4"
+	game.world.zone = &"floor4"
 	player.global_position = Vector2(800, 510)
 	monster.global_position = Vector2(800, 480)
 	monster.attack_grace = 0.0
@@ -83,6 +83,6 @@ func run() -> void:
 	monster._physics_process(1.2)
 	monster._physics_process(1.0)
 	await create_timer(0.8).timeout
-	check(state.loop_count == 3 and game.zone == &"room403", "恢复威胁后完整警觉与抓取流程仍能触发死亡循环")
+	check(state.loop_count == 3 and game.world.zone == &"room403", "恢复威胁后完整警觉与抓取流程仍能触发死亡循环")
 	print("MONSTER PACING RESULT: ", "PASS" if failures.is_empty() else "FAIL")
 	quit(0 if failures.is_empty() else 1)

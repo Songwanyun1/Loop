@@ -1,4 +1,9 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/World/PrototypeAction.tscn" id="Action"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="Pickup"]
+[ext_resource type="Resource" path="res://Data/Items/Cloth.tres" id="Cloth"]
+
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
 
@@ -29,3 +34,30 @@ position = Vector2(300, 490)
 [node name="BedHideSpotPoint" type="Marker2D" parent="Interactables"]
 position = Vector2(480, 490)
 
+
+[node name="ReturnRoom403" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(80, 510)
+action = "portal"
+persistent_id = &"door_room403"
+prompt = "返回 4F 走廊"
+label_text = "返回 4F 走廊"
+target_anchor = NodePath("../../../../Interactables/EnterRoom403")
+arrival_offset = Vector2(65, 0)
+target_zone = &"floor4"
+target_title = "4F · 走廊"
+
+[node name="ExitToCorridor" parent="Transitions"]
+visible = false
+
+[node name="Observe" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(240, 510)
+action = "observe"
+persistent_id = &"observe403"
+prompt = "猫眼 / 听门外脚步"
+label_text = "猫眼 / 听门外脚步"
+
+
+[node name="ClothPickup" parent="Items" instance=ExtResource("Pickup")]
+position = Vector2(680, 510)
+item_instance_id = &"cloth_01"
+item_definition = ExtResource("Cloth")

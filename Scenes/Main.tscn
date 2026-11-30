@@ -7,7 +7,13 @@
 [ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://Scenes/Monster/Monster.tscn" id="6_monster"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/HUD.tscn" id="7_hud"]
-[ext_resource type="Script" uid="uid://c8tj5cavsbsx1" path="res://Scripts/Core/LoopController.gd" id="8_loop"]
+[ext_resource type="Script" uid="uid://c8tj5cavsbsx1" path="res://Scripts/Loop/LoopController.gd" id="8_loop"]
+
+[ext_resource type="Script" path="res://Scripts/World/WorldController.gd" id="sys_World"]
+[ext_resource type="Script" path="res://Scripts/Interaction/InteractionController.gd" id="sys_Interaction"]
+[ext_resource type="Script" path="res://Scripts/Items/ItemWorldController.gd" id="sys_Items"]
+[ext_resource type="Script" path="res://Scripts/Crafting/CraftingController.gd" id="sys_Crafting"]
+[ext_resource type="Script" path="res://Scripts/Mechanisms/EscapeController.gd" id="sys_Mechanisms"]
 
 [node name="Main" type="Node2D" unique_id=255189805]
 script = ExtResource("1_main")
@@ -48,3 +54,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="World" type="Node" parent="Systems"]
+script = ExtResource("sys_World")
+
+[node name="Interaction" type="Node" parent="Systems"]
+script = ExtResource("sys_Interaction")
+
+[node name="Items" type="Node" parent="Systems"]
+script = ExtResource("sys_Items")
+
+[node name="Crafting" type="Node" parent="Systems"]
+script = ExtResource("sys_Crafting")
+
+[node name="Mechanisms" type="Node" parent="Systems"]
+script = ExtResource("sys_Mechanisms")

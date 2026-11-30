@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/World/PrototypeAction.tscn" id="1_base"]
+[sub_resource type="RectangleShape2D" id="TriggerShape"]
+size = Vector2(100, 180)
+
+[node name="SpearTrap" instance=ExtResource("1_base")]
+action = "trap"
+persistent_id = &"spear_base_3f"
+label_text = "长矛底座 · 朝右"
+
+[node name="Label" parent="."]
+offset_top = -195.0
+offset_bottom = -145.0
+
+[node name="Spear" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-50, -40, 35, -40, 35, -48, 65, -36, 35, -24, 35, -32, -50, -32)
+color = Color(0.9, 0.78, 0.6, 1)
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+position = Vector2(0, -30)
+shape = SubResource("TriggerShape")

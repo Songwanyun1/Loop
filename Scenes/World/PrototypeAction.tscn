@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://Scripts/World/PrototypeAction.gd" id="1_action"]
+[ext_resource type="Script" path="res://Scripts/Interaction/PrototypeAction.gd" id="1_action"]
 [sub_resource type="RectangleShape2D" id="Shape"]
 size = Vector2(50, 120)
 

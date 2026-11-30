@@ -1,4 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://bliqgwccti4wx"]
+[gd_scene load_steps=9 format=3 uid="uid://bliqgwccti4wx"]
+
+[ext_resource type="PackedScene" path="res://Scenes/World/PrototypeAction.tscn" id="Action"]
+[ext_resource type="PackedScene" path="res://Scenes/World/SpearTrap.tscn" id="Trap"]
+
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/Room301.tscn" id="Room_Room301"]
 
@@ -91,10 +95,12 @@ position = Vector2(180, 510)
 metadata/target_room = "room301"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room301Door"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/Room301Door"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -106,10 +112,12 @@ position = Vector2(430, 510)
 metadata/target_room = "cleaningroom"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/CleaningRoomDoor"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/CleaningRoomDoor"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -121,10 +129,12 @@ position = Vector2(680, 510)
 metadata/target_room = "staffroom"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/StaffRoomDoor"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/StaffRoomDoor"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -136,10 +146,12 @@ position = Vector2(930, 510)
 metadata/target_room = "diningroom"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/DiningRoomDoor"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/DiningRoomDoor"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -158,3 +170,88 @@ position = Vector2(500, 480)
 position = Vector2(1020, 480)
 
 [node name="Audio" type="Node2D" parent="."]
+
+[node name="EnterRoom301" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(180, 510)
+action = "portal"
+persistent_id = &"door_room301"
+prompt = "进入 301 · 资源房"
+label_text = "301"
+target_anchor = NodePath("../../Rooms/Room301/SpawnPoints/Entry")
+target_zone = &"room301"
+target_title = "301 · 资源房"
+
+[node name="EnterCleaningRoom" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(430, 510)
+action = "portal"
+persistent_id = &"door_cleaningroom"
+prompt = "进入 清洁间"
+label_text = "清洁间"
+target_anchor = NodePath("../../Rooms/CleaningRoom/SpawnPoints/Entry")
+target_zone = &"cleaningroom"
+target_title = "清洁间"
+
+[node name="EnterStaffRoom" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(680, 510)
+action = "portal"
+persistent_id = &"door_staffroom"
+prompt = "进入 员工间"
+label_text = "员工间"
+target_anchor = NodePath("../../Rooms/StaffRoom/SpawnPoints/Entry")
+target_zone = &"staffroom"
+target_title = "员工间"
+
+[node name="EnterDiningRoom" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(930, 510)
+action = "portal"
+persistent_id = &"door_diningroom"
+prompt = "进入 餐厅"
+label_text = "餐厅"
+target_anchor = NodePath("../../Rooms/DiningRoom/SpawnPoints/Entry")
+target_zone = &"diningroom"
+target_title = "餐厅"
+
+[node name="From4Arrival" type="Marker2D" parent="Transitions"]
+position = Vector2(1100, 510)
+
+[node name="Stairs3To4" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(1170, 510)
+action = "portal"
+persistent_id = &"stairs_3_4"
+prompt = "上到 4F"
+label_text = "上到 4F"
+target_anchor = NodePath("../../../Floor4/Transitions/From3Arrival")
+target_zone = &"floor4"
+target_title = "4F · 走廊"
+
+[node name="Stairs3To2" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(1010, 510)
+action = "portal"
+persistent_id = &"stairs_3_2"
+prompt = "下到 2F"
+label_text = "下到 2F"
+target_anchor = NodePath("../../../Floor2/Transitions/From3Arrival")
+target_zone = &"floor2"
+target_title = "2F · 走廊"
+
+[node name="From2Arrival" type="Marker2D" parent="Transitions"]
+position = Vector2(940, 510)
+
+[node name="Radio3" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(300, 510)
+action = "radio"
+persistent_id = &"radio3"
+prompt = "收音机 · 引诱右侧冲锋"
+label_text = "诱饵收音机"
+
+
+[node name="Workbench" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(820, 510)
+action = "workbench"
+persistent_id = &"bench3"
+prompt = "工作台 · 合成长矛"
+label_text = "工作台"
+
+
+[node name="SpearTrap" parent="Interactables" instance=ExtResource("Trap")]
+position = Vector2(620, 510)

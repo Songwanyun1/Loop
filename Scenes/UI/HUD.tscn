@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/HUD.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="MenuStyle"]
+bg_color = Color(0.075, 0.08, 0.095, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.5, 0.55, 1)
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_script")
@@ -99,3 +107,84 @@ offset_right = 1100.0
 offset_bottom = 620.0
 theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
+
+[node name="Menu" type="Panel" parent="."]
+visible = false
+theme_override_styles/panel = SubResource("MenuStyle")
+offset_left = 190.0
+offset_top = 235.0
+offset_right = 1090.0
+offset_bottom = 550.0
+
+[node name="Title" type="Label" parent="Menu"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 880.0
+offset_bottom = 58.0
+theme_override_font_sizes/font_size = 19
+
+[node name="CorpseItems" type="HBoxContainer" parent="Menu"]
+offset_left = 20.0
+offset_top = 75.0
+offset_right = 880.0
+offset_bottom = 125.0
+theme_override_constants/separation = 12
+
+[node name="Item0" type="Button" parent="Menu/CorpseItems"]
+custom_minimum_size = Vector2(195, 50)
+layout_mode = 2
+focus_mode = 0
+text = "空"
+
+[node name="Item1" type="Button" parent="Menu/CorpseItems"]
+custom_minimum_size = Vector2(195, 50)
+layout_mode = 2
+focus_mode = 0
+text = "空"
+
+[node name="Item2" type="Button" parent="Menu/CorpseItems"]
+custom_minimum_size = Vector2(195, 50)
+layout_mode = 2
+focus_mode = 0
+text = "空"
+
+[node name="Item3" type="Button" parent="Menu/CorpseItems"]
+custom_minimum_size = Vector2(195, 50)
+layout_mode = 2
+focus_mode = 0
+text = "空"
+
+[node name="Deposit" type="Button" parent="Menu"]
+offset_left = 20.0
+offset_top = 150.0
+offset_right = 450.0
+offset_bottom = 198.0
+focus_mode = 0
+text = "将选中背包物品存入尸体"
+
+[node name="Recipes" type="VBoxContainer" parent="Menu"]
+offset_left = 20.0
+offset_top = 75.0
+offset_right = 880.0
+offset_bottom = 200.0
+theme_override_constants/separation = 15
+
+[node name="BoundKnife" type="Button" parent="Menu/Recipes"]
+layout_mode = 2
+custom_minimum_size = Vector2(820, 48)
+focus_mode = 0
+text = "合成绑刀：小刀 + 布条"
+
+[node name="Spear" type="Button" parent="Menu/Recipes"]
+layout_mode = 2
+custom_minimum_size = Vector2(820, 48)
+focus_mode = 0
+text = "合成长矛：绑刀 + 长杆（占双手）"
+
+[node name="Close" type="Button" parent="Menu"]
+offset_left = 20.0
+offset_top = 245.0
+offset_right = 880.0
+offset_bottom = 290.0
+focus_mode = 0
+text = "关闭（Esc / Tab）· 面板打开期间暂停威胁与安全计时"

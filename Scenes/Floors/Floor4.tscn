@@ -1,4 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dcojfevamf3c5"]
+[gd_scene load_steps=8 format=3 uid="uid://dcojfevamf3c5"]
+
+[ext_resource type="PackedScene" path="res://Scenes/World/PrototypeAction.tscn" id="Action"]
+
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor4/Room401.tscn" id="Room_Room401"]
 
@@ -91,10 +94,12 @@ position = Vector2(180, 510)
 metadata/target_room = "room401"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room401Door"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/Room401Door"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -106,10 +111,12 @@ position = Vector2(430, 510)
 metadata/target_room = "room402"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room402Door"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/Room402Door"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -121,10 +128,12 @@ position = Vector2(680, 510)
 metadata/target_room = "room403"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room403Door"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/Room403Door"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -136,10 +145,12 @@ position = Vector2(930, 510)
 metadata/target_room = "room405"
 
 [node name="DoorPlaceholder" type="Polygon2D" parent="Transitions/Room405Door"]
+visible = false
 polygon = PackedVector2Array(-28, -110, 28, -110, 28, 30, -28, 30)
 color = Color(0.25, 0.27, 0.3, 1)
 
 [node name="DoorLabel" type="Label" parent="Transitions/Room405Door"]
+visible = false
 offset_left = -50.0
 offset_top = -145.0
 offset_right = 170.0
@@ -158,3 +169,63 @@ position = Vector2(500, 480)
 position = Vector2(1020, 480)
 
 [node name="Audio" type="Node2D" parent="."]
+
+[node name="EnterRoom401" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(180, 510)
+action = "portal"
+persistent_id = &"door_room401"
+prompt = "进入 401 · 客房"
+label_text = "401"
+target_anchor = NodePath("../../Rooms/Room401/SpawnPoints/Entry")
+target_zone = &"room401"
+target_title = "401 · 客房"
+
+[node name="EnterRoom402" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(430, 510)
+action = "portal"
+persistent_id = &"door_room402"
+prompt = "进入 402 · 日历线索房"
+label_text = "402"
+target_anchor = NodePath("../../Rooms/Room402/SpawnPoints/Entry")
+target_zone = &"room402"
+target_title = "402 · 日历线索房"
+
+[node name="EnterRoom403" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(680, 510)
+action = "portal"
+persistent_id = &"door_room403"
+prompt = "进入 403 · 醒来的房间"
+label_text = "403"
+target_anchor = NodePath("../../Rooms/Room403/SpawnPoints/Entry")
+target_zone = &"room403"
+target_title = "403 · 醒来的房间"
+
+[node name="EnterRoom405" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(930, 510)
+action = "portal"
+persistent_id = &"door_room405"
+prompt = "进入 405 · 收音机房"
+label_text = "405"
+target_anchor = NodePath("../../Rooms/Room405/SpawnPoints/Entry")
+target_zone = &"room405"
+target_title = "405 · 收音机房"
+
+[node name="Stairs4To3" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(1170, 510)
+action = "portal"
+persistent_id = &"stairs_4_3"
+prompt = "下到 3F"
+label_text = "下到 3F"
+target_anchor = NodePath("../../../Floor3/Transitions/From4Arrival")
+target_zone = &"floor3"
+target_title = "3F · 走廊"
+
+[node name="From3Arrival" type="Marker2D" parent="Transitions"]
+position = Vector2(1100, 510)
+
+[node name="Radio" parent="Interactables" instance=ExtResource("Action")]
+position = Vector2(85, 510)
+action = "radio"
+persistent_id = &"radio4"
+prompt = "收音机 · 引开附近怪物"
+label_text = "收音机"

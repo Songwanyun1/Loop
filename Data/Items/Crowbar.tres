@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "撬棍"
+large = true
+key_item = true
+tint = Color(0.88, 0.76, 0.44, 1)
