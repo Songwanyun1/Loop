@@ -60,6 +60,21 @@ func set_control_enabled(enabled: bool) -> void:
 	control_enabled_changed.emit(enabled)
 
 
+func place_in_room(spawn_position: Vector2, camera_bounds: Rect2) -> void:
+	# 场景系统的落点入口；切换时清除旧速度与镜头缓存。
+	global_position = spawn_position
+	velocity = Vector2.ZERO
+	_set_movement_state(MovementState.IDLE)
+	camera.limit_left = int(camera_bounds.position.x)
+	camera.limit_top = int(camera_bounds.position.y)
+	camera.limit_right = int(camera_bounds.end.x)
+	camera.limit_bottom = int(camera_bounds.end.y)
+	camera.global_position = spawn_position + Vector2(0.0, camera_vertical_offset)
+	reset_physics_interpolation()
+	camera.reset_smoothing()
+	camera.force_update_scroll()
+
+
 func _set_movement_state(state: MovementState) -> void:
 	if movement_state == state:
 		return

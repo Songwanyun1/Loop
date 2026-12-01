@@ -29,9 +29,34 @@ func _on_control_enabled_changed(_enabled: bool) -> void:
 
 func _update_state() -> void:
 	if not _player.control_enabled:
-		state_label.text = "操作已锁定 · 按 F6 解锁"
+		state_label.text = "操作已锁定"
 		state_label.modulate = Color(1.0, 0.8, 0.4)
 		return
 	var state_names: Array[String] = ["待机", "行走", "奔跑"]
 	state_label.text = "状态：%s · 操作已启用" % state_names[_player.movement_state]
 	state_label.modulate = Color(0.5, 0.95, 0.85)
+
+
+func show_passage_prompt(text: String) -> void:
+	$PassagePrompt.text = text
+	$PassagePrompt.visible = not text.is_empty()
+
+
+func show_room(room_name: String, floor_number: int) -> void:
+	$Panel/Margin/Content/Title.text = "LOOP / %s · %d 楼" % [room_name, floor_number]
+
+
+func show_notice(text: String) -> void:
+	$Notice.text = text
+	$Notice/Timer.start()
+
+
+func clear_notice() -> void:
+	$Notice/Timer.stop()
+	$Notice.text = ""
+
+
+func fade_to(alpha: float) -> void:
+	var tween := create_tween()
+	tween.tween_property($Transition/Fade, "color:a", alpha, 0.18)
+	await tween.finished

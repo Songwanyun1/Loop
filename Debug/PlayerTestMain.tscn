@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Debug/PlayerTestMain.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://Debug/PlayerTestArea.tscn" id="4_test"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Hotel" type="Node2D" parent="."]
+
+[node name="PlayerTestArea" parent="Hotel" instance=ExtResource("4_test")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(0, 520)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]

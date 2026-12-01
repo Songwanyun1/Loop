@@ -1,3 +1,38 @@
-[gd_scene format=3]
+[gd_scene load_steps=4 format=3]
 
-[node name="Floor4" type="Node2D"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2_door"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Stairway.tscn" id="3_stairs"]
+
+[node name="Floor4" instance=ExtResource("1_base")]
+room_id = &"corridor_4"
+display_name = "四楼走廊"
+floor_number = 4
+background_color = Color(0.13, 0.12, 0.18, 1)
+
+[node name="From403" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(300, 520)
+
+[node name="FromStairs" type="Marker2D" parent="SpawnPoints" index="2"]
+position = Vector2(1550, 520)
+
+[node name="To403" parent="Passages" index="0" instance=ExtResource("2_door")]
+position = Vector2(300, 520)
+passage_id = &"door_403"
+display_name = "403 客房"
+target_room_id = &"room_403"
+target_spawn_id = &"FromCorridor"
+
+[node name="Downstairs" parent="Passages" index="1" instance=ExtResource("3_stairs")]
+position = Vector2(1550, 520)
+passage_id = &"stairs_4_3"
+display_name = "通往三楼"
+action_text = "下楼"
+target_room_id = &"corridor_3"
+target_spawn_id = &"FromStairs"
+
+[node name="Guide" type="Label" parent="Contents" index="0"]
+offset_left = 700.0
+offset_top = 260.0
+theme_override_font_sizes/font_size = 22
+text = "← 403 客房       三楼楼梯 →\n靠近入口按 E 通行"

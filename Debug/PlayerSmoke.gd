@@ -17,7 +17,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	root.size = Vector2i(1280, 720)
-	_main = load("res://Scenes/Main.tscn").instantiate()
+	_main = load("res://Debug/PlayerTestMain.tscn").instantiate()
 	root.add_child(_main)
 	_player = _main.get_node("Player")
 	await _frames(10)

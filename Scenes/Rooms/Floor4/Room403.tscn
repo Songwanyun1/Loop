@@ -1,5 +1,25 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2_door"]
 
 [node name="Room403" instance=ExtResource("1_base")]
+room_id = &"room_403"
+display_name = "403 客房"
+floor_number = 4
+
+[node name="FromCorridor" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(1600, 520)
+
+[node name="ToCorridor" parent="Passages" index="0" instance=ExtResource("2_door")]
+position = Vector2(1600, 520)
+passage_id = &"door_403"
+display_name = "四楼走廊"
+target_room_id = &"corridor_4"
+target_spawn_id = &"From403"
+
+[node name="Guide" type="Label" parent="Contents" index="0"]
+offset_left = 700.0
+offset_top = 260.0
+theme_override_font_sizes/font_size = 22
+text = "向右走 → 四楼走廊\n靠近门后按 E 进入"

@@ -1,7 +1,7 @@
 extends Node2D
 
 ## 启动入口（不计入九系统）：装配当前需要的节点、传递依赖并连接信号。
-## 当前只装配玩家、验收测试区和临时 HUD。
+## 当前装配玩家、独立房间通行控制器和临时 HUD。
 
 const PlayerController = preload("res://Scripts/Player/Player.gd")
 
@@ -10,8 +10,4 @@ const PlayerController = preload("res://Scripts/Player/Player.gd")
 
 func _ready() -> void:
 	$HUD.bind_player(player)
-	$Hotel/PlayerTestArea.input_lock_toggle_requested.connect(_toggle_test_input_lock)
-
-
-func _toggle_test_input_lock() -> void:
-	player.set_control_enabled(not player.control_enabled)
+	$WorldController.configure($Hotel, player, $HUD)
