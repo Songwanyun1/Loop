@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://c4efmx30g202q"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccp12lnknpsj4" path="res://Art/Imported/Puzzles/photo_0.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"photo_curtain"
+display_name = "照片碎片·左侧"
+description = "带有403门牌和画框的左侧碎片，用于402照片拼合。"
+critical = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"external"
+pending_system = "402照片谜题"

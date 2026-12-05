@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/bandage.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"bandage"
+display_name = "绷带"
+description = "长按 E 包扎，恢复一级伤势。需要双手操作。"
+use_kind = &"heal"
+use_seconds = 6
+working_hands = 2
+
+icon_texture = ExtResource("craft_icon")

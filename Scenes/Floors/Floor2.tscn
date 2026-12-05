@@ -1,3 +1,35 @@
-[gd_scene format=3]
+[gd_scene load_steps=3 format=3]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Stairway.tscn" id="stairs"]
+[node name="Floor2" instance=ExtResource("base")]
+room_id = &"corridor_2"
+display_name = "二楼走廊 · 安全通道"
+reference_layout = true
+floor_number = 2
+room_size = Vector2(1280, 720)
+background_color = Color(0.10, 0.12, 0.11, 1)
+[node name="FromStairs" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(1120, 520)
+[node name="Upstairs" parent="Passages" index="0" instance=ExtResource("stairs")]
+position = Vector2(1120, 520)
+passage_id = &"stairs_3_2"
+display_name = "3F 走廊"
+action_text = "上楼"
+target_room_id = &"corridor_3"
+target_spawn_id = &"FromDownstairs"
+[node name="FloorSign" type="Label" parent="Contents" index="0"]
+offset_left = 370.0
+offset_top = 220.0
+theme_override_font_sizes/font_size = 60
+text = "2F"
 
-[node name="Floor2" type="Node2D"]
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="exit" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(180, 520)
+
+[node name="record" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(350, 520)
+
+[node name="exit_notice" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(480, 520)

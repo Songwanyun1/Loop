@@ -1,5 +1,141 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2_door"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="item"]
+
+[ext_resource type="Script" path="res://Scripts/World/ReferenceProp.gd" id="layout_prop"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/room_402.png" id="environment_art"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Props/tv.png" id="tv_art"]
 
 [node name="Room402" instance=ExtResource("1_base")]
+room_id = &"room_402"
+display_name = "402 照片谜题客房"
+reference_layout = true
+background_texture = ExtResource("environment_art")
+floor_number = 4
+background_color = Color(0.12, 0.17, 0.15, 1)
+
+[node name="FromCorridor" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(240, 520)
+
+[node name="ToCorridor" parent="Passages" index="0" instance=ExtResource("2_door")]
+position = Vector2(140, 520)
+passage_id = &"door_402"
+display_name = "四楼走廊"
+target_room_id = &"corridor_4"
+target_spawn_id = &"From402"
+default_state = 1
+required_card = &"card_402"
+
+[node name="Guide" type="Label" parent="Contents" index="0"]
+visible = false
+offset_left = 700.0
+offset_top = 260.0
+theme_override_font_sizes/font_size = 22
+text = "402 房卡验证成功\n可丢弃物品并返回，验证跨房间位置恢复\n此房仅为门禁测试，照片谜题后续接入"
+
+[node name="Item0" parent="Contents" index="1" instance=ExtResource("item")]
+position = Vector2(370, 520)
+instance_id = &"photo_curtain_402"
+type_id = &"photo_curtain"
+
+[node name="Item1" parent="Contents" index="2" instance=ExtResource("item")]
+position = Vector2(440, 520)
+instance_id = &"photo_clock_402"
+type_id = &"photo_clock"
+
+[node name="Item2" parent="Contents" index="3" instance=ExtResource("item")]
+position = Vector2(510, 520)
+instance_id = &"photo_door_402"
+type_id = &"photo_door"
+
+[node name="Item3" parent="Contents" index="4" instance=ExtResource("item")]
+position = Vector2(1320, 520)
+instance_id = &"calendar_402"
+type_id = &"calendar"
+
+[node name="Item4" parent="Contents" index="5" instance=ExtResource("item")]
+position = Vector2(1130, 520)
+instance_id = &"photo_frame_402"
+type_id = &"photo_frame"
+
+[node name="Item5" parent="Contents" index="6" instance=ExtResource("item")]
+position = Vector2(900, 520)
+instance_id = &"bedsheet_402"
+type_id = &"bedsheet"
+
+[node name="Default" parent="SpawnPoints" index="0"]
+position = Vector2(900, 520)
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="wardrobe" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1630, 520)
+
+[node name="search0" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1320, 520)
+
+[node name="search1" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1450, 520)
+
+[node name="photo" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(430, 520)
+
+[node name="frame_clue" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1130, 520)
+
+[node name="LayoutProp0" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(600, 520)
+script = ExtResource("layout_prop")
+kind = "nightstand"
+prop_size = Vector2(100, 75)
+
+[node name="LayoutProp1" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 520)
+script = ExtResource("layout_prop")
+kind = "bed"
+prop_size = Vector2(260, 95)
+linked_nodes = Array[NodePath]([NodePath("../Item5")])
+
+[node name="LayoutProp2" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 340)
+script = ExtResource("layout_prop")
+kind = "window"
+prop_size = Vector2(260, 180)
+
+[node name="LayoutProp3" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(430, 300)
+script = ExtResource("layout_prop")
+kind = "picture"
+prop_size = Vector2(100, 70)
+
+[node name="LayoutProp4" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1320, 520)
+script = ExtResource("layout_prop")
+kind = "cabinet"
+prop_size = Vector2(180, 95)
+linked_nodes = Array[NodePath]([NodePath("../Item3"), NodePath("../../LayoutPoints/search0")])
+
+[node name="LayoutProp5" type="Node2D" parent="Contents"]
+visible = true
+position = Vector2(1320, 370)
+script = ExtResource("layout_prop")
+kind = "tv"
+prop_size = Vector2(135, 100)
+
+texture = ExtResource("tv_art")
+[node name="LayoutProp6" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1320, 290)
+script = ExtResource("layout_prop")
+kind = "calendar"
+prop_size = Vector2(66, 80)

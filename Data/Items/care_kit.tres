@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/care_kit.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"care_kit"
+display_name = "应急护理包"
+description = "布条和绷带制成。单手长按 E 使用6秒，恢复至完好；无伤不消耗。"
+use_kind = &"heal"
+use_seconds = 6.0
+working_hands = 1
+heal_levels = 2
+
+icon_texture = ExtResource("craft_icon")

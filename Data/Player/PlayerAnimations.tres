@@ -1,0 +1,93 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/01.png" id="walk_1"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/02.png" id="walk_2"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/03.png" id="walk_3"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/04.png" id="walk_4"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/05.png" id="walk_5"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/06.png" id="walk_6"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/07.png" id="walk_7"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/08.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/09.png" id="walk_9"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/11.png" id="walk_11"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/13.png" id="walk_13"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/17.png" id="walk_17"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/19.png" id="walk_19"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/20.png" id="walk_20"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/21.png" id="walk_21"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/22.png" id="walk_22"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/23.png" id="walk_23"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/walk/24.png" id="walk_24"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/01.png" id="run_1"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/02.png" id="run_2"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/03.png" id="run_3"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/04.png" id="run_4"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/05.png" id="run_5"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/06.png" id="run_6"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/07.png" id="run_7"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/08.png" id="run_8"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/09.png" id="run_9"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/10.png" id="run_10"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/11.png" id="run_11"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/12.png" id="run_12"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/13.png" id="run_13"]
+[ext_resource type="Texture2D" path="res://Art/Imported/Player/run/14.png" id="run_14"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("walk_5")}],
+"loop": true, "name": &"idle", "speed": 1.0
+}
+, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("walk_1")},
+{"duration": 1.0, "texture": ExtResource("walk_2")},
+{"duration": 1.0, "texture": ExtResource("walk_3")},
+{"duration": 1.0, "texture": ExtResource("walk_4")},
+{"duration": 1.0, "texture": ExtResource("walk_5")},
+{"duration": 1.0, "texture": ExtResource("walk_6")},
+{"duration": 1.0, "texture": ExtResource("walk_7")},
+{"duration": 1.0, "texture": ExtResource("walk_8")},
+{"duration": 1.0, "texture": ExtResource("walk_9")},
+{"duration": 1.0, "texture": ExtResource("walk_10")},
+{"duration": 1.0, "texture": ExtResource("walk_11")},
+{"duration": 1.0, "texture": ExtResource("walk_12")},
+{"duration": 1.0, "texture": ExtResource("walk_13")},
+{"duration": 1.0, "texture": ExtResource("walk_14")},
+{"duration": 1.0, "texture": ExtResource("walk_15")},
+{"duration": 1.0, "texture": ExtResource("walk_16")},
+{"duration": 1.0, "texture": ExtResource("walk_17")},
+{"duration": 1.0, "texture": ExtResource("walk_18")},
+{"duration": 1.0, "texture": ExtResource("walk_19")},
+{"duration": 1.0, "texture": ExtResource("walk_20")},
+{"duration": 1.0, "texture": ExtResource("walk_21")},
+{"duration": 1.0, "texture": ExtResource("walk_22")},
+{"duration": 1.0, "texture": ExtResource("walk_23")},
+{"duration": 1.0, "texture": ExtResource("walk_24")}
+], "loop": true, "name": &"walk", "speed": 24.0
+}
+, {
+"frames": [
+{"duration": 1.0, "texture": ExtResource("run_1")},
+{"duration": 1.0, "texture": ExtResource("run_2")},
+{"duration": 1.0, "texture": ExtResource("run_3")},
+{"duration": 1.0, "texture": ExtResource("run_4")},
+{"duration": 1.0, "texture": ExtResource("run_5")},
+{"duration": 1.0, "texture": ExtResource("run_6")},
+{"duration": 1.0, "texture": ExtResource("run_7")},
+{"duration": 1.0, "texture": ExtResource("run_8")},
+{"duration": 1.0, "texture": ExtResource("run_9")},
+{"duration": 1.0, "texture": ExtResource("run_10")},
+{"duration": 1.0, "texture": ExtResource("run_11")},
+{"duration": 1.0, "texture": ExtResource("run_12")},
+{"duration": 1.0, "texture": ExtResource("run_13")},
+{"duration": 1.0, "texture": ExtResource("run_14")}
+], "loop": true, "name": &"run", "speed": 20.0
+}
+]

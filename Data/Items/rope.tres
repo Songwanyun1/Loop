@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/rope.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+critical = true
+type_id = &"rope"
+display_name = "绳子卷"
+description = "双手携带。在楼梯栏杆挂绳后才能攀爬。"
+use_kind = &"external"
+use_seconds = 4
+two_handed = true
+pending_system = "挂绳与攀爬"
+
+icon_texture = ExtResource("craft_icon")

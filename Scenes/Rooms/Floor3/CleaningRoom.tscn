@@ -1,5 +1,75 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="3"]
 
-[node name="CleaningRoom" instance=ExtResource("1_base")]
+[ext_resource type="Script" path="res://Scripts/World/ReferenceProp.gd" id="layout_prop"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/cleaning_room.png" id="environment_art"]
+
+[node name="Room" instance=ExtResource("1")]
+room_id = &"cleaning_room"
+display_name = "清洁间"
+reference_layout = true
+background_texture = ExtResource("environment_art")
+floor_number = 3
+
+[node name="FromCorridor" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(240, 520)
+
+[node name="ToCorridor" parent="Passages" index="0" instance=ExtResource("2")]
+position = Vector2(140, 520)
+passage_id = &"door_cleaning_room"
+display_name = "3楼走廊"
+target_room_id = &"corridor_3"
+target_spawn_id = &"FromCleaning"
+required_item = &"cleaning_key"
+default_state = 1
+
+[node name="Item0" parent="Contents" index="0" instance=ExtResource("3")]
+position = Vector2(550, 520)
+instance_id = &"mop_cleaning"
+type_id = &"mop_pole"
+
+[node name="Default" parent="SpawnPoints" index="0"]
+position = Vector2(900, 520)
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="search0" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(900, 520)
+
+[node name="search1" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1430, 520)
+
+[node name="LayoutProp0" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(550, 520)
+script = ExtResource("layout_prop")
+kind = "cleaning"
+prop_size = Vector2(120, 150)
+linked_nodes = Array[NodePath]([NodePath("../Item0")])
+
+[node name="LayoutProp1" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 520)
+script = ExtResource("layout_prop")
+kind = "shelf"
+prop_size = Vector2(140, 190)
+linked_nodes = Array[NodePath]([NodePath("../../LayoutPoints/search0")])
+
+[node name="LayoutProp2" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1040, 520)
+script = ExtResource("layout_prop")
+kind = "cloth"
+prop_size = Vector2(80, 35)
+
+[node name="LayoutProp3" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1430, 520)
+script = ExtResource("layout_prop")
+kind = "cabinet"
+prop_size = Vector2(115, 190)
+linked_nodes = Array[NodePath]([NodePath("../../LayoutPoints/search1")])

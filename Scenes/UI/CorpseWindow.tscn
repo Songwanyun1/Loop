@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/CorpseWindow.gd" id="1"]
+[ext_resource type="Script" path="res://Scripts/UI/CorpseDragSlot.gd" id="slot"]
+
+[node name="CorpseWindow" type="VBoxContainer"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1")
+theme_override_constants/separation = 12
+
+[node name="Columns" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="PlayerColumn" type="VBoxContainer" parent="Columns"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PlayerHeading" type="Label" parent="Columns/PlayerColumn"]
+text = "随身物品"
+theme_override_font_sizes/font_size = 24
+
+[node name="LeftSlots" type="GridContainer" parent="Columns/PlayerColumn"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+columns = 1
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="RecordTarget" type="Button" parent="Columns/PlayerColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+size_flags_horizontal = 3
+text = "随身记录区"
+theme_override_font_sizes/font_size = 18
+script = ExtResource("slot")
+record_target = true
+
+[node name="CorpseColumn" type="VBoxContainer" parent="Columns"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="CorpseHeading" type="Label" parent="Columns/CorpseColumn"]
+text = "尸体遗留"
+theme_override_font_sizes/font_size = 24
+
+[node name="RightSlots" type="GridContainer" parent="Columns/CorpseColumn"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+columns = 1
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="RecordItems" type="VBoxContainer" parent="Columns/CorpseColumn"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+text = "把物品拖到另一侧；记录拖到左侧记录区。"
+theme_override_font_sizes/font_size = 17
+
+autowrap_mode = 2
+
+[node name="Close" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+text = "关闭 [Esc]"
+theme_override_font_sizes/font_size = 20
+

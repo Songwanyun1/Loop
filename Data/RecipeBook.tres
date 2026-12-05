@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HotelRecipeBook" load_steps=8 format=3]
+[ext_resource type="Script" path="res://Scripts/Crafting/RecipeBook.gd" id="book"]
+[ext_resource type="Script" path="res://Scripts/Crafting/RecipeDefinition.gd" id="type"]
+[ext_resource type="Resource" path="res://Data/Recipes/bound_knife.tres" id="bound_knife"]
+[ext_resource type="Resource" path="res://Data/Recipes/spear_wood.tres" id="spear_wood"]
+[ext_resource type="Resource" path="res://Data/Recipes/spear_mop.tres" id="spear_mop"]
+[ext_resource type="Resource" path="res://Data/Recipes/rope.tres" id="rope"]
+[ext_resource type="Resource" path="res://Data/Recipes/care_kit.tres" id="care_kit"]
+[resource]
+script = ExtResource("book")
+recipes = Array[ExtResource("type")]([ExtResource("bound_knife"), ExtResource("spear_wood"), ExtResource("spear_mop"), ExtResource("rope"), ExtResource("care_kit")])

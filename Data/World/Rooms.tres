@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="HotelRoomCatalog" format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/RoomCatalog.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor4/Room401.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor4/Room405.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/Room301.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/StaffRoom.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/CleaningRoom.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor3/DiningRoom.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor4/Room403.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/Floor4/Room402.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://Scenes/Floors/Floor4.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://Scenes/Floors/Floor3.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://Scenes/Floors/Floor2.tscn" id="r10"]
+
+[resource]
+script = ExtResource("script")
+rooms = Dictionary[StringName, PackedScene]({
+&"room_401": ExtResource("r0"),
+&"room_405": ExtResource("r1"),
+&"room_301": ExtResource("r2"),
+&"staff_room": ExtResource("r3"),
+&"cleaning_room": ExtResource("r4"),
+&"dining_room": ExtResource("r5"),
+&"room_403": ExtResource("r6"),
+&"room_402": ExtResource("r7"),
+&"corridor_4": ExtResource("r8"),
+&"corridor_3": ExtResource("r9"),
+&"corridor_2": ExtResource("r10")
+})

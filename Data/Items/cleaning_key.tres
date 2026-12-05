@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://yg1e4g76qau8"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://chv7dr0so7rum" path="res://Art/Imported/Props/key.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"cleaning_key"
+display_name = "清洁间钥匙"
+description = "拿在手上靠近清洁间门，按 E 开锁。"
+critical = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"key"

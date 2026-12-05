@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"archive"
+display_name = "归档记录"
+description = "关于403重复入住的记录。正式发现条件由工具柜谜题控制。"
+use_kind = &""
+use_seconds = 0
+evidence = true
+evidence_body = "归档记录记载：403每晚20:00重复入住。"

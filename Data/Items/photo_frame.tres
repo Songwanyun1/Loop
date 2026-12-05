@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://bcntppa1iuy8v"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bkdb0b1knsr5w" path="res://Art/Imported/Props/old_photo.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"photo_frame"
+display_name = "照片底框"
+description = "三片照片的放置位置，固定在402。"
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"external"
+portable = false
+pending_system = "402照片谜题"

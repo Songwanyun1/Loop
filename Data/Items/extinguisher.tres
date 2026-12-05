@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"extinguisher"
+display_name = "灭火器"
+description = "双手拿稳，长按 E 喷射。共可使用3次。"
+use_kind = &"spray"
+use_seconds = 0.6
+two_handed = true
+max_uses = 3

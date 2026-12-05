@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="HotelRecipeDefinition" format=3 uid="uid://0onuphe0r3uy"]
+
+[ext_resource type="Script" uid="uid://dkfo8043hfhk6" path="res://Scripts/Crafting/RecipeIngredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://b13fstpi80e0l" path="res://Data/Items/mop_pole.tres" id="m0"]
+[ext_resource type="Resource" path="res://Data/Items/bound_knife.tres" id="m1"]
+[ext_resource type="Resource" path="res://Data/Items/spear_mop.tres" id="product"]
+[ext_resource type="Script" uid="uid://cxat1pvgmicik" path="res://Scripts/Crafting/RecipeDefinition.gd" id="recipe"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("ingredient")
+item = ExtResource("m0")
+
+[sub_resource type="Resource" id="a1"]
+script = ExtResource("ingredient")
+item = ExtResource("m1")
+
+[resource]
+script = ExtResource("recipe")
+recipe_id = &"spear_mop"
+product = ExtResource("product")
+ingredients = Array[ExtResource("ingredient")]([SubResource("a0"), SubResource("a1")])
+output_to_ground = true

@@ -1,0 +1,182 @@
+[
+  {
+    "source": "props\\CRT 电视.png",
+    "project": "Art/Imported/Props/tv.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\便签.png",
+    "project": "Art/Imported/Props/note.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\保温壶.png",
+    "project": "Art/Imported/Props/thermos.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\储物柜密码锁.png",
+    "project": "Art/Imported/Props/cabinet_lock.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\员工工作牌.png",
+    "project": "Art/Imported/Props/staff_badge.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\客房钥匙.png",
+    "project": "Art/Imported/Props/key.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\座机电话.png",
+    "project": "Art/Imported/Props/phone.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\录像机.png",
+    "project": "Art/Imported/Props/vcr.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\房卡.png",
+    "project": "Art/Imported/Props/card.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\房号对照表.png",
+    "project": "Art/Imported/Props/room_table.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\手电筒.png",
+    "project": "Art/Imported/Props/flashlight.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\折叠床单.png",
+    "project": "Art/Imported/Props/bedsheet.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\拖把.png",
+    "project": "Art/Imported/Props/mop.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\挂历.png",
+    "project": "Art/Imported/Props/calendar.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\搪瓷杯.png",
+    "project": "Art/Imported/Props/cup.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\收音机.png",
+    "project": "Art/Imported/Props/radio.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\旧照片.png",
+    "project": "Art/Imported/Props/old_photo.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\清洁水桶.png",
+    "project": "Art/Imported/Props/bucket.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\电子闹钟.png",
+    "project": "Art/Imported/Props/alarm.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\登记本页.png",
+    "project": "Art/Imported/Props/registry.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\碎片1.png",
+    "project": "Art/Imported/Props/fragment_1.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\碎片2.png",
+    "project": "Art/Imported/Props/fragment_2.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\碎片3.png",
+    "project": "Art/Imported/Props/fragment_3.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\碎片4.png",
+    "project": "Art/Imported/Props/fragment_4.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\碎片5.png",
+    "project": "Art/Imported/Props/fragment_5.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "props\\餐厅菜单.png",
+    "project": "Art/Imported/Props/menu.png",
+    "processing": "transparent margin cropped"
+  },
+  {
+    "source": "sence\\corridor\\三楼走廊_无灯全景.png",
+    "project": "Art/Imported/Rooms/corridor_3.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\corridor\\四楼走廊_无灯暗调.png",
+    "project": "Art/Imported/Rooms/corridor_4.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\301-无灯版.png",
+    "project": "Art/Imported/Rooms/room_301.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\401-无灯版.png",
+    "project": "Art/Imported/Rooms/room_401.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\402-无灯版.png",
+    "project": "Art/Imported/Rooms/room_402.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\403-无灯版.png",
+    "project": "Art/Imported/Rooms/room_403.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\405-无灯版.png",
+    "project": "Art/Imported/Rooms/room_405.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\半掩布帘的昏暗清洁间-4.png",
+    "project": "Art/Imported/Rooms/cleaning_room.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\旧旅店值班档案室-3.png",
+    "project": "Art/Imported/Rooms/staff_room.png",
+    "processing": "original"
+  },
+  {
+    "source": "sence\\room\\餐厅.png",
+    "project": "Art/Imported/Rooms/dining_room.png",
+    "processing": "original"
+  }
+]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+critical = true
+type_id = &"pager"
+display_name = "BP机"
+description = "随身记录设备。死亡后留在尸体上，取回后恢复持有。"
+use_kind = &""
+use_seconds = 0
+record_only = true

@@ -1,19 +1,26 @@
 @tool
 class_name HotelPassage
-extends Area2D
+extends HotelInteractable
 
-## 系统 2｜通行入口共用配置。此阶段仅检测玩家与提出请求，后续由交互系统统一接管目标选择。
+## 系统 2｜通行入口配置，继承统一交互契约；World 执行最终通行验证与切换。
 @export var passage_id: StringName
-@export var display_name: String = "入口"
 @export var target_room_id: StringName
 @export var target_spawn_id: StringName
-@export var action_text: String = "进入"
 
 var current_state: int = 0
 
 
+func _init() -> void:
+	action_text = "进入"
+
+
 func _ready() -> void:
+	super()
 	refresh_visual()
+
+
+func interact(controller: Node) -> bool:
+	return controller.request_travel(self)
 
 
 func get_kind() -> StringName:
@@ -51,6 +58,9 @@ func refresh_visual() -> void:
 
 
 func _draw() -> void:
+	var room := get_parent().get_parent() if get_parent() != null else null
+	if room is HotelRoom and room.background_texture != null:
+		return # 门已包含在整景图中；交互选中圆环仍由基类绘制。
 	var tint := Color(0.3, 0.7, 0.65) if can_travel() else Color(0.7, 0.35, 0.3)
 	if get_kind() == &"stairs":
 		for step in range(5):

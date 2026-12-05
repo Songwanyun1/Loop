@@ -1,23 +1,42 @@
-[gd_scene load_steps=6 format=3 uid="uid://b7e12rlnu81bm"]
+[gd_scene format=3 uid="uid://b7e12rlnu81bm"]
 
-[ext_resource type="Script" path="res://Scripts/Core/Main.gd" id="1_main"]
-[ext_resource type="PackedScene" path="res://Scenes/Player/Player.tscn" id="2_player"]
+[ext_resource type="Script" uid="uid://b7w2amssqu5fa" path="res://Scripts/Core/Main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://d0xvlmxmhbyhd" path="res://Scenes/Player/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://Scenes/UI/HUD.tscn" id="3_hud"]
-[ext_resource type="Script" path="res://Scripts/World/WorldController.gd" id="4_world"]
-[ext_resource type="Script" path="res://Debug/WorldTestControls.gd" id="5_debug"]
+[ext_resource type="Script" uid="uid://cqn6dbnbpt1cm" path="res://Scripts/World/WorldController.gd" id="4_world"]
+[ext_resource type="Script" uid="uid://dtsmha5ug5o2w" path="res://Debug/WorldTestControls.gd" id="5_debug"]
+[ext_resource type="Script" uid="uid://bnt14trpfw0my" path="res://Scripts/Interaction/InteractionController.gd" id="6_interaction"]
+[ext_resource type="Script" uid="uid://bus05a15cgi1p" path="res://Scripts/Items/Inventory.gd" id="7_inventory"]
+[ext_resource type="Script" uid="uid://byygcspuu8fjp" path="res://Scripts/Items/ItemWorldController.gd" id="8_items"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/InventoryWindow.tscn" id="9_bag"]
+[ext_resource type="Script" uid="uid://binwtxrv5v8t6" path="res://Scripts/Items/FlashlightController.gd" id="10_light"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=823302631]
 script = ExtResource("1_main")
 
-[node name="Hotel" type="Node2D" parent="."]
+[node name="Hotel" type="Node2D" parent="." unique_id=1620784713]
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(0, 520)
+[node name="Player" parent="." unique_id=904496597 instance=ExtResource("2_player")]
+position = Vector2(3, 586)
 
-[node name="HUD" parent="." instance=ExtResource("3_hud")]
+[node name="HUD" parent="." unique_id=1837355408 instance=ExtResource("3_hud")]
 
-[node name="WorldController" type="Node" parent="."]
+[node name="WorldController" type="Node" parent="." unique_id=608511375]
 script = ExtResource("4_world")
 
-[node name="DebugControls" type="Node" parent="."]
+[node name="InteractionController" type="Node" parent="." unique_id=278712458]
+script = ExtResource("6_interaction")
+
+[node name="DebugControls" type="Node" parent="." unique_id=1218712090]
 script = ExtResource("5_debug")
+
+[node name="Inventory" type="Node" parent="." unique_id=1468401375]
+script = ExtResource("7_inventory")
+
+[node name="ItemWorldController" type="Node" parent="." unique_id=324280485]
+script = ExtResource("8_items")
+
+[node name="InventoryWindow" parent="." unique_id=2051846400 instance=ExtResource("9_bag")]
+
+[node name="FlashlightController" type="Node2D" parent="." unique_id=1802051827]
+script = ExtResource("10_light")

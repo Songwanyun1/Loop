@@ -1,25 +1,151 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2_door"]
 
+[ext_resource type="PackedScene" path="res://Scenes/World/Readable.tscn" id="3_readable"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="4_item"]
+
+[ext_resource type="Script" path="res://Scripts/World/ReferenceProp.gd" id="layout_prop"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/room_403.png" id="environment_art"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Props/tv.png" id="tv_art"]
+
 [node name="Room403" instance=ExtResource("1_base")]
 room_id = &"room_403"
 display_name = "403 客房"
+reference_layout = true
+background_texture = ExtResource("environment_art")
 floor_number = 4
 
 [node name="FromCorridor" type="Marker2D" parent="SpawnPoints" index="1"]
-position = Vector2(1600, 520)
+position = Vector2(240, 520)
 
 [node name="ToCorridor" parent="Passages" index="0" instance=ExtResource("2_door")]
-position = Vector2(1600, 520)
+position = Vector2(140, 520)
 passage_id = &"door_403"
 display_name = "四楼走廊"
 target_room_id = &"corridor_4"
 target_spawn_id = &"From403"
 
 [node name="Guide" type="Label" parent="Contents" index="0"]
+visible = false
 offset_left = 700.0
 offset_top = 260.0
 theme_override_font_sizes/font_size = 22
-text = "向右走 → 四楼走廊\n靠近门后按 E 进入"
+text = "向右走 → 四楼走廊\n途中可调查书桌便笺；门旁按 R 切换目标"
+
+[node name="DeskNote" parent="Contents" index="1" instance=ExtResource("3_readable")]
+position = Vector2(730, 520)
+display_name = "书桌便笺"
+action_text = "阅读"
+title = "书桌上的便笺"
+body = "你在书桌上发现一张便笺。\n\n靠近物体，按 E 调查或阅读。附近有多个目标时，按 R 切换，金色圆环标出当前目标。\n\n阅读时不能移动，也不会误触场景中的门。按 Esc 或点击下方按钮关闭。"
+evidence_id = &"test_403_desk_note"
+
+[node name="DoorNotice" parent="Contents" index="2" instance=ExtResource("3_readable")]
+position = Vector2(250, 520)
+display_name = "门旁告示"
+action_text = "阅读"
+title = "门旁告示"
+body = "这里同时可以选择告示和通往四楼走廊的门。\n\n关闭后按 R 切换目标，确认提示名称，再按 E 执行。\n\n阅读期间世界暂停，关闭后恢复。"
+evidence_id = &"test_403_door_notice"
+
+[node name="Flashlight" parent="Contents" index="3" instance=ExtResource("4_item")]
+position = Vector2(600, 520)
+instance_id = &"flashlight_403"
+type_id = &"flashlight"
+
+[node name="Alarm" parent="Contents" index="4" instance=ExtResource("4_item")]
+position = Vector2(1320, 520)
+instance_id = &"alarm_403"
+type_id = &"alarm"
+
+[node name="ClothA" parent="Contents" index="5" instance=ExtResource("4_item")]
+position = Vector2(920, 520)
+instance_id = &"cloth_a"
+type_id = &"cloth"
+
+[node name="ClothB" parent="Contents" index="6" instance=ExtResource("4_item")]
+position = Vector2(990, 520)
+instance_id = &"cloth_b"
+type_id = &"cloth"
+
+[node name="LargeCase" parent="Contents" index="7" instance=ExtResource("4_item")]
+position = Vector2(1080, 520)
+instance_id = &"case_403"
+type_id = &"beam"
+
+
+[node name="Bedsheet" parent="Contents" index="9" instance=ExtResource("4_item")]
+position = Vector2(900, 520)
+instance_id = &"sheet_403"
+type_id = &"bedsheet"
+
+[node name="Default" parent="SpawnPoints" index="0"]
+position = Vector2(900, 520)
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="wardrobe" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1630, 520)
+
+[node name="search0" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1320, 520)
+
+[node name="search1" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1630, 520)
+
+[node name="peek" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(140, 520)
+
+[node name="hole" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1850, 520)
+
+[node name="LayoutProp0" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(600, 520)
+script = ExtResource("layout_prop")
+kind = "nightstand"
+prop_size = Vector2(100, 75)
+linked_nodes = Array[NodePath]([NodePath("../Flashlight")])
+
+[node name="LayoutProp1" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 520)
+script = ExtResource("layout_prop")
+kind = "bed"
+prop_size = Vector2(260, 95)
+linked_nodes = Array[NodePath]([NodePath("../Bedsheet")])
+
+[node name="LayoutProp2" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 340)
+script = ExtResource("layout_prop")
+kind = "window"
+prop_size = Vector2(260, 180)
+
+[node name="LayoutProp3" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(430, 300)
+script = ExtResource("layout_prop")
+kind = "picture"
+prop_size = Vector2(100, 70)
+
+[node name="LayoutProp4" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1320, 520)
+script = ExtResource("layout_prop")
+kind = "cabinet"
+prop_size = Vector2(180, 95)
+linked_nodes = Array[NodePath]([NodePath("../Alarm"), NodePath("../../LayoutPoints/search0")])
+
+[node name="LayoutProp5" type="Node2D" parent="Contents"]
+visible = true
+position = Vector2(1320, 370)
+script = ExtResource("layout_prop")
+kind = "tv"
+prop_size = Vector2(135, 100)
+texture = ExtResource("tv_art")

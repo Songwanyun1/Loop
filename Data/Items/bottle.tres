@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"bottle"
+display_name = "玻璃酒瓶"
+description = "手持按 E 向前投掷。落地碎裂，注意地面的碎玻璃。"
+use_kind = &"throw"
+use_seconds = 0
+max_uses = 1

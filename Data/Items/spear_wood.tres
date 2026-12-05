@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/spear_wood.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+critical = true
+type_id = &"spear_wood"
+display_name = "木梁长矛"
+description = "双手携带。在伞架底座竖立；贯穿后可重复使用。"
+use_kind = &"external"
+use_seconds = 5
+two_handed = true
+pending_system = "长矛底座与贯穿"
+
+icon_texture = ExtResource("craft_icon")

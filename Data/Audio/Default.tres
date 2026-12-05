@@ -1,0 +1,205 @@
+[gd_resource type="Resource" script_class="HotelAudioLibrary" format=3 uid="uid://dif26lrwf0eqw"]
+
+[ext_resource type="Script" uid="uid://573dihd65sb8" path="res://Scripts/Audio/AudioLibrary.gd" id="1"]
+[ext_resource type="Script" uid="uid://bnhoyjpjye8gq" path="res://Scripts/Audio/AudioCue.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://c4bku6yaobdik" path="res://Audio/Effects/footstep.wav" id="s0"]
+[ext_resource type="AudioStream" uid="uid://bufk22dvbv6v0" path="res://Audio/Effects/monster_step.wav" id="s1"]
+[ext_resource type="AudioStream" uid="uid://cabjo67wcuqy7" path="res://Audio/Effects/alarm_ring.wav" id="s2"]
+[ext_resource type="AudioStream" uid="uid://b0nxb1ki0uxqr" path="res://Audio/Generated/ui_click.wav" id="s3"]
+[ext_resource type="AudioStream" uid="uid://byqdw7nf6vc8w" path="res://Audio/Generated/ui_open.wav" id="s4"]
+[ext_resource type="AudioStream" uid="uid://ca65lsw6h6ij4" path="res://Audio/Generated/ui_close.wav" id="s5"]
+[ext_resource type="AudioStream" uid="uid://dkyfm5hsus0up" path="res://Audio/Generated/pickup.wav" id="s6"]
+[ext_resource type="AudioStream" uid="uid://diecrdfwvqnyx" path="res://Audio/Generated/drop.wav" id="s7"]
+[ext_resource type="AudioStream" uid="uid://dt863nkr1ffns" path="res://Audio/Generated/door.wav" id="s8"]
+[ext_resource type="AudioStream" uid="uid://db8vn7e6mdhgp" path="res://Audio/Generated/error.wav" id="s9"]
+[ext_resource type="AudioStream" uid="uid://wc438l6a0uqh" path="res://Audio/Generated/success.wav" id="s10"]
+[ext_resource type="AudioStream" uid="uid://ykpcfk8gc4rl" path="res://Audio/Generated/hurt.wav" id="s11"]
+[ext_resource type="AudioStream" uid="uid://dyymbteb2g80j" path="res://Audio/Generated/heal.wav" id="s12"]
+[ext_resource type="AudioStream" uid="uid://ckhdox242fdvv" path="res://Audio/Generated/death.wav" id="s13"]
+[ext_resource type="AudioStream" uid="uid://cwudd5vfm1e8a" path="res://Audio/Generated/rebirth.wav" id="s14"]
+[ext_resource type="AudioStream" uid="uid://2ems8kkof8kf" path="res://Audio/Generated/grab.wav" id="s15"]
+[ext_resource type="AudioStream" uid="uid://dsli2p4ri2w6y" path="res://Audio/Generated/repel.wav" id="s16"]
+[ext_resource type="AudioStream" uid="uid://bod8tyjxilci7" path="res://Audio/Generated/melee.wav" id="s17"]
+[ext_resource type="AudioStream" uid="uid://cljwkvndoeb8h" path="res://Audio/Generated/throw.wav" id="s18"]
+[ext_resource type="AudioStream" uid="uid://c36i1dgqamrxw" path="res://Audio/Generated/glass_break.wav" id="s19"]
+[ext_resource type="AudioStream" uid="uid://bavxvos2f00c8" path="res://Audio/Generated/spray.wav" id="s20"]
+[ext_resource type="AudioStream" uid="uid://2xpjxtgl87wx" path="res://Audio/Generated/flame.wav" id="s21"]
+[ext_resource type="AudioStream" uid="uid://dat124x3p4yer" path="res://Audio/Generated/tear.wav" id="s22"]
+[ext_resource type="AudioStream" uid="uid://bwpfxyarvp0i1" path="res://Audio/Generated/flashlight.wav" id="s23"]
+[ext_resource type="AudioStream" uid="uid://bbn8y1e6ky4bk" path="res://Audio/Generated/ending.wav" id="s24"]
+[ext_resource type="AudioStream" uid="uid://cfvxh3xifa45d" path="res://Audio/Generated/radio.wav" id="s25"]
+[ext_resource type="AudioStream" uid="uid://cgpahwj8at575" path="res://Audio/Generated/ambience.wav" id="s26"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2")
+id = &"footstep"
+stream = ExtResource("s0")
+volume_db = -18.0
+cooldown = 0.0
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2")
+id = &"monster_step"
+stream = ExtResource("s1")
+cooldown = 0.0
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2")
+id = &"alarm_ring"
+stream = ExtResource("s2")
+volume_db = -9.0
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2")
+id = &"ui_click"
+stream = ExtResource("s3")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2")
+id = &"ui_open"
+stream = ExtResource("s4")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2")
+id = &"ui_close"
+stream = ExtResource("s5")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c6"]
+script = ExtResource("2")
+id = &"pickup"
+stream = ExtResource("s6")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c7"]
+script = ExtResource("2")
+id = &"drop"
+stream = ExtResource("s7")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c8"]
+script = ExtResource("2")
+id = &"door"
+stream = ExtResource("s8")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c9"]
+script = ExtResource("2")
+id = &"error"
+stream = ExtResource("s9")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c10"]
+script = ExtResource("2")
+id = &"success"
+stream = ExtResource("s10")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c11"]
+script = ExtResource("2")
+id = &"hurt"
+stream = ExtResource("s11")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c12"]
+script = ExtResource("2")
+id = &"heal"
+stream = ExtResource("s12")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c13"]
+script = ExtResource("2")
+id = &"death"
+stream = ExtResource("s13")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c14"]
+script = ExtResource("2")
+id = &"rebirth"
+stream = ExtResource("s14")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c15"]
+script = ExtResource("2")
+id = &"grab"
+stream = ExtResource("s15")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c16"]
+script = ExtResource("2")
+id = &"repel"
+stream = ExtResource("s16")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c17"]
+script = ExtResource("2")
+id = &"melee"
+stream = ExtResource("s17")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c18"]
+script = ExtResource("2")
+id = &"throw"
+stream = ExtResource("s18")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c19"]
+script = ExtResource("2")
+id = &"glass_break"
+stream = ExtResource("s19")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c20"]
+script = ExtResource("2")
+id = &"spray"
+stream = ExtResource("s20")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c21"]
+script = ExtResource("2")
+id = &"flame"
+stream = ExtResource("s21")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c22"]
+script = ExtResource("2")
+id = &"tear"
+stream = ExtResource("s22")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c23"]
+script = ExtResource("2")
+id = &"flashlight"
+stream = ExtResource("s23")
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c24"]
+script = ExtResource("2")
+id = &"ending"
+stream = ExtResource("s24")
+bus = "UI"
+volume_db = -15.0
+
+[sub_resource type="Resource" id="c25"]
+script = ExtResource("2")
+id = &"radio"
+stream = ExtResource("s25")
+volume_db = -19.0
+
+[sub_resource type="Resource" id="c26"]
+script = ExtResource("2")
+id = &"ambience"
+stream = ExtResource("s26")
+bus = "Ambience"
+volume_db = -28.0
+
+[resource]
+script = ExtResource("1")
+cues = Array[ExtResource("2")]([SubResource("c0"), SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5"), SubResource("c6"), SubResource("c7"), SubResource("c8"), SubResource("c9"), SubResource("c10"), SubResource("c11"), SubResource("c12"), SubResource("c13"), SubResource("c14"), SubResource("c15"), SubResource("c16"), SubResource("c17"), SubResource("c18"), SubResource("c19"), SubResource("c20"), SubResource("c21"), SubResource("c22"), SubResource("c23"), SubResource("c24"), SubResource("c25"), SubResource("c26")])

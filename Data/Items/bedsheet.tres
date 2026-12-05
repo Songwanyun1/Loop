@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://b5jhupv5ltoet"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d2h7fy4h0ba6x" path="res://Art/Imported/Props/bedsheet.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"bedsheet"
+display_name = "床单"
+description = "固定在床上。双手撕开可取得两条布条。"
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"tear"
+use_seconds = 3
+working_hands = 2
+portable = false

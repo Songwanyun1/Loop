@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/CraftingWindow.gd" id="1"]
+
+[node name="CraftingWindow" type="CanvasLayer" unique_id=1317843970]
+process_mode = 3
+layer = 18
+script = ExtResource("1")
+
+[node name="Screen" type="Control" parent="." unique_id=1966565622]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ColorRect_57" type="ColorRect" parent="Screen" unique_id=1023266909]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.78)
+
+[node name="Panel" type="PanelContainer" parent="Screen" unique_id=1508485837]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -550.0
+offset_top = -310.0
+offset_right = 550.0
+offset_bottom = 310.0
+
+[node name="VBoxContainer_59" type="VBoxContainer" parent="Screen/Panel" unique_id=1636875731]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="HBoxContainer_60" type="HBoxContainer" parent="Screen/Panel/VBoxContainer_59" unique_id=1970119880]
+layout_mode = 2
+
+[node name="Label_61" type="Label" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_60" unique_id=868330259]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "合成"
+
+[node name="Close" type="Button" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_60" unique_id=264063309]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+tooltip_text = "关闭 [C / Esc]"
+theme_override_font_sizes/font_size = 21
+text = "×"
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="HBoxContainer_63" type="HBoxContainer" parent="Screen/Panel/VBoxContainer_59" unique_id=2059013352]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="ScrollContainer_66" type="ScrollContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63" unique_id=445407107]
+custom_minimum_size = Vector2(238, 0)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/ScrollContainer_66" unique_id=2085950181]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="VBoxContainer_68" type="VBoxContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63" unique_id=152310944]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/VBoxContainer_68" unique_id=631609214]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text_overrun_behavior = 3
+
+[node name="ScrollContainer_72" type="ScrollContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/VBoxContainer_68" unique_id=1203534328]
+custom_minimum_size = Vector2(0, 212)
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="Equation" type="HBoxContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/VBoxContainer_68/ScrollContainer_72" unique_id=878309154]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Conditions" type="HBoxContainer" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/VBoxContainer_68" unique_id=1335161035]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Message" type="Label" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_63/VBoxContainer_68" unique_id=1438770047]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text_overrun_behavior = 3
+
+[node name="HBoxContainer_76" type="HBoxContainer" parent="Screen/Panel/VBoxContainer_59" unique_id=2042783938]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Arrange" type="Button" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_76" unique_id=1434519368]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(238, 48)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 21
+text = "整理背包  Tab"
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="MakeButton" type="Button" parent="Screen/Panel/VBoxContainer_59/HBoxContainer_76" unique_id=2132109849]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 21
+text = "制作"
+text_overrun_behavior = 3
+clip_text = true

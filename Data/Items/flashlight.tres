@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://b323ghe5l70u3"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bkccsh0c3w6um" path="res://Art/Imported/Props/flashlight.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"flashlight"
+display_name = "手电"
+description = "F / L 开关。朝面向方向照明，转身时左右切换；口袋内仍可照明，范围较小。"
+flashlight = true
+return_to_403 = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"flashlight"

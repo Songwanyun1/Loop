@@ -1,0 +1,34 @@
+[
+  {
+    "animation": "walk",
+    "source": "D:\\xwechat_files\\wxid_k9d5752kb6pj22_c1b7\\msg\\file\\2026-12\\走路(1)",
+    "frames": 24,
+    "source_bounds": [
+      429,
+      9,
+      710,
+      624
+    ],
+    "canvas": [
+      512,
+      640
+    ],
+    "foot_baseline": 632
+  },
+  {
+    "animation": "run",
+    "source": "D:\\xwechat_files\\wxid_k9d5752kb6pj22_c1b7\\msg\\file\\2026-12\\奔跑",
+    "frames": 14,
+    "source_bounds": [
+      225,
+      56,
+      643,
+      606
+    ],
+    "canvas": [
+      512,
+      640
+    ],
+    "foot_baseline": 632
+  }
+]

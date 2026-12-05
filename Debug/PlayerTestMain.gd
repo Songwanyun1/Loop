@@ -9,6 +9,7 @@ const PlayerController = preload("res://Scripts/Player/Player.gd")
 
 
 func _ready() -> void:
+	$HUD/Panel.show()
 	$HUD.bind_player(player)
 	$HUD/Panel/Margin/Content/Title.text = "LOOP / 玩家独立回归测试"
 	$HUD/Panel/Margin/Content/Controls.text = "A/D 或方向键移动 · Shift 奔跑\nF6 锁定 / 解锁操作"

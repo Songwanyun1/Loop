@@ -1,38 +1,93 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2_door"]
 [ext_resource type="PackedScene" path="res://Scenes/World/Stairway.tscn" id="3_stairs"]
 
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="item"]
+
+[ext_resource type="Script" path="res://Scripts/World/ReferenceProp.gd" id="prop"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/corridor_4.png" id="environment_art"]
+
 [node name="Floor4" instance=ExtResource("1_base")]
 room_id = &"corridor_4"
 display_name = "四楼走廊"
+reference_layout = true
+background_texture = ExtResource("environment_art")
 floor_number = 4
+room_size = Vector2(2560, 720)
 background_color = Color(0.13, 0.12, 0.18, 1)
 
 [node name="From403" type="Marker2D" parent="SpawnPoints" index="1"]
-position = Vector2(300, 520)
+position = Vector2(1064, 520)
 
 [node name="FromStairs" type="Marker2D" parent="SpawnPoints" index="2"]
-position = Vector2(1550, 520)
+position = Vector2(2200, 520)
 
 [node name="To403" parent="Passages" index="0" instance=ExtResource("2_door")]
-position = Vector2(300, 520)
+position = Vector2(1064, 520)
 passage_id = &"door_403"
 display_name = "403 客房"
 target_room_id = &"room_403"
 target_spawn_id = &"FromCorridor"
 
 [node name="Downstairs" parent="Passages" index="1" instance=ExtResource("3_stairs")]
-position = Vector2(1550, 520)
+position = Vector2(2300, 520)
 passage_id = &"stairs_4_3"
-display_name = "通往三楼"
+display_name = "3F 走廊"
 action_text = "下楼"
 target_room_id = &"corridor_3"
-target_spawn_id = &"FromStairs"
+target_spawn_id = &"FromUpstairs"
 
 [node name="Guide" type="Label" parent="Contents" index="0"]
+visible = false
 offset_left = 700.0
 offset_top = 260.0
 theme_override_font_sizes/font_size = 22
 text = "← 403 客房       三楼楼梯 →\n靠近入口按 E 通行"
+
+[node name="From402" type="Marker2D" parent="SpawnPoints" index="3"]
+position = Vector2(652, 520)
+
+[node name="To402" parent="Passages" index="2" instance=ExtResource("2_door")]
+position = Vector2(652, 520)
+passage_id = &"door_402"
+display_name = "402 客房"
+target_room_id = &"room_402"
+target_spawn_id = &"FromCorridor"
+default_state = 1
+required_card = &"card_402"
+
+[node name="From401" type="Marker2D" parent="SpawnPoints" index="5"]
+position = Vector2(216, 520)
+
+[node name="To401" parent="Passages" index="4" instance=ExtResource("2_door")]
+position = Vector2(216, 520)
+passage_id = &"door_room_401"
+display_name = "401 客房"
+target_room_id = &"room_401"
+target_spawn_id = &"FromCorridor"
+
+[node name="From405" type="Marker2D" parent="SpawnPoints" index="6"]
+position = Vector2(1500, 520)
+
+[node name="To405" parent="Passages" index="5" instance=ExtResource("2_door")]
+position = Vector2(1500, 520)
+passage_id = &"door_room_405"
+display_name = "405 客房"
+target_room_id = &"room_405"
+target_spawn_id = &"FromCorridor"
+
+[node name="Extinguisher" parent="Contents" index="1" instance=ExtResource("item")]
+position = Vector2(1840, 520)
+instance_id = &"extinguisher_4"
+type_id = &"extinguisher"
+
+[node name="Elevator" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1960, 520)
+script = ExtResource("prop")
+kind = "elevator"
+prop_size = Vector2(160, 190)
+caption = "电梯 · 禁用"

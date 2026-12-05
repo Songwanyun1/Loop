@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://uqxlpytomoj5"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/cloth.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"cloth"
+display_name = "布条"
+description = "可用于合成，或长按 E 应急包扎，恢复一级伤势。"
+use_kind = &"heal"
+use_seconds = 8
+working_hands = 2
+
+icon_texture = ExtResource("craft_icon")

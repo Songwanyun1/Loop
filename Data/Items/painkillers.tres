@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"painkillers"
+display_name = "止痛药"
+description = "拿在手上长按 E 服用，恢复一级伤势。"
+use_kind = &"heal"
+use_seconds = 3

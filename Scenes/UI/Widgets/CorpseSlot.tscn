@@ -1,0 +1,8 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/UI/CorpseDragSlot.gd" id="script"]
+[node name="CorpseSlot" type="Button"]
+custom_minimum_size = Vector2(0, 64)
+size_flags_horizontal = 3
+text = "槽位"
+theme_override_font_sizes/font_size = 20
+script = ExtResource("script")

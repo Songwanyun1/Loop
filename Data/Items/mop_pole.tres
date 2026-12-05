@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://b13fstpi80e0l"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ccnmgqon3bwlm" path="res://Art/Imported/Props/mop.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"mop_pole"
+display_name = "拖把杆"
+description = "双手携带。可与绑刀组合为长矛；贯穿后的断裂由机关接入。"
+two_handed = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"external"
+pending_system = "长矛合成"

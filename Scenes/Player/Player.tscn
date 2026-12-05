@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://d0xvlmxmhbyhd"]
+[gd_scene load_steps=4 format=3 uid="uid://d0xvlmxmhbyhd"]
 
 [ext_resource type="Script" uid="uid://btrhr1b0l6rjw" path="res://Scripts/Player/Player.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://Data/Player/PlayerAnimations.tres" id="player_animations"]
 
 [sub_resource type="CapsuleShape2D" id="Capsule_player"]
 radius = 14.0
@@ -10,6 +11,9 @@ height = 56.0
 collision_layer = 2
 collision_mask = 1
 script = ExtResource("1")
+animation_frames = ExtResource("player_animations")
+artwork_size = Vector2(128, 160)
+artwork_offset = Vector2(0, -78)
 
 [node name="Visual" type="Node2D" parent="."]
 
@@ -20,6 +24,14 @@ color = Color(0.25, 0.85, 0.78, 1)
 [node name="Facing" type="Polygon2D" parent="Visual"]
 polygon = PackedVector2Array(4, -43, 19, -37, 4, -31)
 color = Color(1, 0.8, 0.4, 1)
+
+[node name="Artwork" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+position = Vector2(0, -28)
+
+[node name="StaticArtwork" type="Sprite2D" parent="Visual"]
+visible = false
+position = Vector2(0, -28)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -28)

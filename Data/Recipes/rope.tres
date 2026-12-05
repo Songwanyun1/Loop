@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="HotelRecipeDefinition" format=3 uid="uid://bu61b458w2r3i"]
+
+[ext_resource type="Script" uid="uid://dkfo8043hfhk6" path="res://Scripts/Crafting/RecipeIngredient.gd" id="ingredient"]
+[ext_resource type="Resource" uid="uid://uqxlpytomoj5" path="res://Data/Items/cloth.tres" id="m0"]
+[ext_resource type="Resource" path="res://Data/Items/rope.tres" id="product"]
+[ext_resource type="Script" uid="uid://cxat1pvgmicik" path="res://Scripts/Crafting/RecipeDefinition.gd" id="recipe"]
+
+[sub_resource type="Resource" id="a0"]
+script = ExtResource("ingredient")
+item = ExtResource("m0")
+quantity = 3
+
+[resource]
+script = ExtResource("recipe")
+recipe_id = &"rope"
+product = ExtResource("product")
+ingredients = Array[ExtResource("ingredient")]([SubResource("a0")])
+output_to_ground = true

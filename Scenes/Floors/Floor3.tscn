@@ -1,29 +1,92 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
 [ext_resource type="PackedScene" path="res://Scenes/World/Stairway.tscn" id="2_stairs"]
 
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="door"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/corridor_3.png" id="environment_art"]
+
 [node name="Floor3" instance=ExtResource("1_base")]
 room_id = &"corridor_3"
 display_name = "三楼走廊"
+reference_layout = true
+background_texture = ExtResource("environment_art")
 floor_number = 3
-room_size = Vector2(2240, 800)
-floor_y = 560.0
+room_size = Vector2(2560, 720)
+floor_y = 520.0
 background_color = Color(0.12, 0.17, 0.14, 1)
 
 [node name="FromStairs" type="Marker2D" parent="SpawnPoints" index="1"]
-position = Vector2(1700, 560)
-
-[node name="Upstairs" parent="Passages" index="0" instance=ExtResource("2_stairs")]
-position = Vector2(1700, 560)
-passage_id = &"stairs_4_3"
-display_name = "返回四楼"
-action_text = "上楼"
-target_room_id = &"corridor_4"
-target_spawn_id = &"FromStairs"
+position = Vector2(2200, 520)
 
 [node name="Guide" type="Label" parent="Contents" index="0"]
+visible = false
 offset_left = 700.0
 offset_top = 260.0
 theme_override_font_sizes/font_size = 22
 text = "三楼通行验证区域\n右侧楼梯可返回四楼"
+
+[node name="From301" type="Marker2D" parent="SpawnPoints" index="5"]
+position = Vector2(216, 520)
+
+[node name="To301" parent="Passages" index="4" instance=ExtResource("door")]
+position = Vector2(216, 520)
+passage_id = &"door_room_301"
+display_name = "301 客房"
+target_room_id = &"room_301"
+target_spawn_id = &"FromCorridor"
+
+[node name="FromStaff" type="Marker2D" parent="SpawnPoints" index="6"]
+position = Vector2(1064, 520)
+
+[node name="ToStaff" parent="Passages" index="5" instance=ExtResource("door")]
+position = Vector2(1064, 520)
+passage_id = &"door_staff_room"
+display_name = "员工室"
+target_room_id = &"staff_room"
+target_spawn_id = &"FromCorridor"
+
+[node name="FromCleaning" type="Marker2D" parent="SpawnPoints" index="7"]
+position = Vector2(652, 520)
+
+[node name="ToCleaning" parent="Passages" index="6" instance=ExtResource("door")]
+position = Vector2(652, 520)
+passage_id = &"door_cleaning_room"
+display_name = "清洁间"
+target_room_id = &"cleaning_room"
+target_spawn_id = &"FromCorridor"
+required_item = &"cleaning_key"
+default_state = 1
+
+[node name="FromDining" type="Marker2D" parent="SpawnPoints" index="8"]
+position = Vector2(1500, 520)
+
+[node name="ToDining" parent="Passages" index="7" instance=ExtResource("door")]
+position = Vector2(1500, 520)
+passage_id = &"door_dining_room"
+display_name = "餐厅"
+target_room_id = &"dining_room"
+target_spawn_id = &"FromCorridor"
+
+[node name="Downstairs" parent="Passages" index="8" instance=ExtResource("2_stairs")]
+position = Vector2(2420, 520)
+passage_id = &"stairs_3_2"
+display_name = "2F 走廊"
+action_text = "下楼"
+target_room_id = &"corridor_2"
+target_spawn_id = &"FromStairs"
+
+[node name="FromUpstairs" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2150, 520)
+
+[node name="FromDownstairs" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(2320, 520)
+
+[node name="Upstairs" parent="Passages" instance=ExtResource("2_stairs")]
+position = Vector2(2150, 520)
+passage_id = &"stairs_4_3"
+display_name = "4F 走廊"
+action_text = "上楼"
+target_room_id = &"corridor_4"
+target_spawn_id = &"FromStairs"

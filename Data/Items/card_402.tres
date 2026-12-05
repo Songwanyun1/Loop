@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://dj4inast70ods"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://f0iu38nscrs8" path="res://Art/Imported/Props/card.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"card_402"
+display_name = "402 房卡"
+description = "用于打开四楼402。死亡后留在尸体上，需要取回。"
+record_only = true
+critical = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")

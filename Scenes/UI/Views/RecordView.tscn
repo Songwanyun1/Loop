@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+
+
+[node name="Record" type="VBoxContainer"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Choices" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+size_flags_vertical = 3
+
+[node name="Column0" type="VBoxContainer" parent="Choices"]
+unique_name_in_owner = true
+theme_override_constants/separation = 28
+size_flags_vertical = 4
+
+[node name="Heading0" type="Label" parent="Choices/Column0"]
+unique_name_in_owner = true
+text = "入住客房"
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Choice0" type="OptionButton" parent="Choices/Column0"]
+item_count = 4
+selected = 0
+popup/item_0/text = "选择记录"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "303"
+popup/item_1/id = 1
+popup/item_2/text = "403"
+popup/item_2/id = 2
+popup/item_3/text = "405"
+popup/item_3/id = 3
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 80)
+theme_override_font_sizes/font_size = 30
+
+[node name="Column1" type="VBoxContainer" parent="Choices"]
+unique_name_in_owner = true
+theme_override_constants/separation = 28
+size_flags_vertical = 4
+
+[node name="Heading1" type="Label" parent="Choices/Column1"]
+unique_name_in_owner = true
+text = "循环起点"
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Choice1" type="OptionButton" parent="Choices/Column1"]
+item_count = 4
+selected = 0
+popup/item_0/text = "选择记录"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "19:00"
+popup/item_1/id = 1
+popup/item_2/text = "20:00"
+popup/item_2/id = 2
+popup/item_3/text = "21:00"
+popup/item_3/id = 3
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 80)
+theme_override_font_sizes/font_size = 30
+
+[node name="Column2" type="VBoxContainer" parent="Choices"]
+unique_name_in_owner = true
+theme_override_constants/separation = 28
+size_flags_vertical = 4
+
+[node name="Heading2" type="Label" parent="Choices/Column2"]
+unique_name_in_owner = true
+text = "当前楼层"
+theme_override_font_sizes/font_size = 23
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Choice2" type="OptionButton" parent="Choices/Column2"]
+item_count = 4
+selected = 0
+popup/item_0/text = "选择记录"
+popup/item_0/id = 0
+popup/item_0/disabled = true
+popup/item_1/text = "2F"
+popup/item_1/id = 1
+popup/item_2/text = "3F"
+popup/item_2/id = 2
+popup/item_3/text = "4F"
+popup/item_3/id = 3
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 80)
+theme_override_font_sizes/font_size = 30
+
+[node name="Instructions" type="Label" parent="."]
+unique_name_in_owner = true
+text = "以住客照片、柜内档案和楼层牌互相核对"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="Confirm" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "核对登记 [Enter]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Close" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "关闭 [Esc]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+

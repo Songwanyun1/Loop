@@ -1,6 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/HUD.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/ReadingWindow.tscn" id="2_reading"]
 
 [sub_resource type="StyleBoxFlat" id="Style_panel"]
 bg_color = Color(0.045, 0.065, 0.1, 0.94)
@@ -13,6 +15,7 @@ corner_radius_bottom_right = 8
 script = ExtResource("1")
 
 [node name="Panel" type="PanelContainer" parent="."]
+visible = false
 offset_left = 24.0
 offset_top = 24.0
 offset_right = 580.0
@@ -41,7 +44,7 @@ text = "LOOP / 场景与通行测试"
 [node name="Controls" type="Label" parent="Panel/Margin/Content"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
-text = "A / D 或 ← / → 移动   ·   按住 Shift 奔跑\n靠近入口按 E 通行\n测试：F7 切换附近门锁 / 楼梯损毁状态"
+text = "A / D 或 ← / → 移动   ·   按住 Shift 奔跑\nE 交互 · R 切换目标 · Esc 关闭阅读\nTab 背包 / 暂停 · F 手电开关\n测试：F7 切换附近门锁 / 楼梯损毁状态"
 
 [node name="State" type="Label" parent="Panel/Margin/Content"]
 layout_mode = 2
@@ -59,8 +62,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -125.0
-offset_bottom = -85.0
+offset_top = -210.0
+offset_bottom = -170.0
 theme_override_font_sizes/font_size = 26
 theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
 horizontal_alignment = 1
@@ -71,8 +74,8 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -75.0
-offset_bottom = -35.0
+offset_top = -165.0
+offset_bottom = -135.0
 theme_override_font_sizes/font_size = 20
 theme_override_colors/font_color = Color(1, 0.6, 0.5, 1)
 horizontal_alignment = 1
@@ -81,6 +84,8 @@ mouse_filter = 2
 [node name="Timer" type="Timer" parent="Notice"]
 wait_time = 3.0
 one_shot = true
+
+[node name="ReadingWindow" parent="." instance=ExtResource("2_reading")]
 
 [node name="Transition" type="CanvasLayer" parent="."]
 layer = 20

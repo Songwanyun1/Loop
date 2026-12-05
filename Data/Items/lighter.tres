@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"lighter"
+display_name = "打火机"
+description = "与另一只手的发胶配合喷火；不提供额外常驻照明。"
+use_kind = &"flame"
+use_seconds = 0.6

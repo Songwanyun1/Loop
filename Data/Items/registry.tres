@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://cqa6vhp02ma8b"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bmyluxe1vxbta" path="res://Art/Imported/Props/registry.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"registry"
+display_name = "登记纸条"
+description = "记录登记日和BP末两位。正式数值与位置由本局随机记录决定。"
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+evidence = true
+evidence_body = "纸条记录了登记日与BP呼叫末两位。具体数值尚未由本局随机系统生成。"

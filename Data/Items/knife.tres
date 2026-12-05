@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/knife.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+critical = true
+type_id = &"knife"
+display_name = "小刀"
+description = "按 E 挥砍，使用后脱手掉落。也可作为绑刀材料。"
+use_kind = &"melee"
+use_seconds = 0
+
+icon_texture = ExtResource("craft_icon")

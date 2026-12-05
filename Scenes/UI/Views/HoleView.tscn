@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+
+
+[node name="Hole" type="VBoxContainer"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+unique_name_in_owner = true
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Items" type="VBoxContainer" parent="Scroll"]
+unique_name_in_owner = true
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Footer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="Alarm" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "设置闹钟"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Close" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "关闭 [Esc]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Instructions" type="Label" parent="."]
+unique_name_in_owner = true
+text = "只能传递小件；闹钟须先设置延时"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+

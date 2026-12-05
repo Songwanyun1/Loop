@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Props/cabinet_lock.png" id="imported_art"]
+
+[node name="Cabinet" type="VBoxContainer"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Heading" type="Label" parent="."]
+unique_name_in_owner = true
+text = "工具领用登记"
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Solved" type="Label" parent="."]
+unique_name_in_owner = true
+text = "柜门已经开启\n归档：403住客，每晚20:00重复入住"
+theme_override_font_sizes/font_size = 25
+autowrap_mode = 2
+visible = false
+horizontal_alignment = 1
+
+[node name="Artwork" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(0, 100)
+texture = ExtResource("imported_art")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Wheels" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+size_flags_vertical = 3
+
+[node name="Digit0" type="VBoxContainer" parent="Wheels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Plus0" type="Button" parent="Wheels/Digit0"]
+unique_name_in_owner = true
+text = "＋"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Value0" type="Label" parent="Wheels/Digit0"]
+unique_name_in_owner = true
+text = "0"
+theme_override_font_sizes/font_size = 72
+autowrap_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 100)
+
+[node name="Minus0" type="Button" parent="Wheels/Digit0"]
+unique_name_in_owner = true
+text = "－"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Digit1" type="VBoxContainer" parent="Wheels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Plus1" type="Button" parent="Wheels/Digit1"]
+unique_name_in_owner = true
+text = "＋"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Value1" type="Label" parent="Wheels/Digit1"]
+unique_name_in_owner = true
+text = "0"
+theme_override_font_sizes/font_size = 72
+autowrap_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 100)
+
+[node name="Minus1" type="Button" parent="Wheels/Digit1"]
+unique_name_in_owner = true
+text = "－"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Digit2" type="VBoxContainer" parent="Wheels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Plus2" type="Button" parent="Wheels/Digit2"]
+unique_name_in_owner = true
+text = "＋"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Value2" type="Label" parent="Wheels/Digit2"]
+unique_name_in_owner = true
+text = "0"
+theme_override_font_sizes/font_size = 72
+autowrap_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 100)
+
+[node name="Minus2" type="Button" parent="Wheels/Digit2"]
+unique_name_in_owner = true
+text = "－"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Digit3" type="VBoxContainer" parent="Wheels"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+
+[node name="Plus3" type="Button" parent="Wheels/Digit3"]
+unique_name_in_owner = true
+text = "＋"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Value3" type="Label" parent="Wheels/Digit3"]
+unique_name_in_owner = true
+text = "0"
+theme_override_font_sizes/font_size = 72
+autowrap_mode = 2
+horizontal_alignment = 1
+custom_minimum_size = Vector2(0, 100)
+
+[node name="Minus3" type="Button" parent="Wheels/Digit3"]
+unique_name_in_owner = true
+text = "－"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Instructions" type="Label" parent="."]
+unique_name_in_owner = true
+text = "键盘输入四位数字，或点击拨轮调整"
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 2
+horizontal_alignment = 1
+
+[node name="Footer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="Confirm" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "打开工具柜 [Enter]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Close" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "关闭 [Esc]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/bound_knife.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+critical = true
+type_id = &"bound_knife"
+display_name = "绑刀"
+description = "小刀和布条制成的部件，用于组装长矛。"
+use_kind = &"external"
+use_seconds = 0
+pending_system = "长矛合成"
+
+icon_texture = ExtResource("craft_icon")

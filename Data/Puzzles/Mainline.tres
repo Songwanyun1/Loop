@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HotelMainlineDefinition" format=3 uid="uid://c1kj64ut6ik77"]
+
+[ext_resource type="Resource" uid="uid://c4efmx30g202q" path="res://Data/Items/photo_curtain.tres" id="a"]
+[ext_resource type="Resource" uid="uid://s4gmfoqagfyu" path="res://Data/Items/photo_clock.tres" id="b"]
+[ext_resource type="Resource" uid="uid://cijft545uvhd0" path="res://Data/Items/photo_door.tres" id="c"]
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="item"]
+[ext_resource type="Script" uid="uid://bvj1hb6knjt0n" path="res://Scripts/Mechanisms/MainlineDefinition.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://ccp12lnknpsj4" path="res://Art/Imported/Puzzles/photo_0.png" id="ta"]
+[ext_resource type="Texture2D" uid="uid://b4es3iglb4ui8" path="res://Art/Imported/Puzzles/photo_1.png" id="tb"]
+[ext_resource type="Texture2D" uid="uid://ds5w7nglk6ge4" path="res://Art/Imported/Puzzles/photo_2.png" id="tc"]
+
+[resource]
+script = ExtResource("script")
+photo_items = Array[ExtResource("item")]([ExtResource("a"), ExtResource("b"), ExtResource("c")])
+photo_images = Array[Texture2D]([ExtResource("ta"), ExtResource("tb"), ExtResource("tc")])

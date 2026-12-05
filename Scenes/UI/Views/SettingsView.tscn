@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+
+
+[node name="Settings" type="VBoxContainer"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Heading" type="Label" parent="."]
+unique_name_in_owner = true
+text = "声音设置"
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 2
+
+
+[node name="MasterRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="MasterLabel" type="Label" parent="MasterRow"]
+unique_name_in_owner = true
+text = "总音量"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(180, 0)
+
+[node name="Master" type="HSlider" parent="MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 38)
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+
+[node name="MasterValue" type="Label" parent="MasterRow"]
+unique_name_in_owner = true
+text = "80%"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(65, 0)
+horizontal_alignment = 2
+
+[node name="AmbienceRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="AmbienceLabel" type="Label" parent="AmbienceRow"]
+unique_name_in_owner = true
+text = "环境 / 音乐"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(180, 0)
+
+[node name="Ambience" type="HSlider" parent="AmbienceRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 38)
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+
+[node name="AmbienceValue" type="Label" parent="AmbienceRow"]
+unique_name_in_owner = true
+text = "80%"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(65, 0)
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="SfxLabel" type="Label" parent="SfxRow"]
+unique_name_in_owner = true
+text = "音效 / 界面"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(180, 0)
+
+[node name="Sfx" type="HSlider" parent="SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 38)
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+
+[node name="SfxValue" type="Label" parent="SfxRow"]
+unique_name_in_owner = true
+text = "80%"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+custom_minimum_size = Vector2(65, 0)
+horizontal_alignment = 2
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+text = "调整立即生效，返回时保存。"
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 2
+size_flags_vertical = 3
+
+[node name="Footer" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="Reset" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "恢复默认"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Back" type="Button" parent="Footer"]
+unique_name_in_owner = true
+text = "保存并返回 [Esc]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+

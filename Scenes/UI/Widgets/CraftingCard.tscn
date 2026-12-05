@@ -1,0 +1,30 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/UI/CraftingCard.gd" id="script"]
+
+[node name="CraftingCard" type="PanelContainer"]
+custom_minimum_size = Vector2(132, 192)
+script = ExtResource("script")
+
+[node name="Column" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 6
+
+[node name="Picture" type="TextureRect" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 98)
+size_flags_vertical = 3
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Column"]
+unique_name_in_owner = true
+text = "物品"
+horizontal_alignment = 1
+text_overrun_behavior = 2
+theme_override_font_sizes/font_size = 19
+
+[node name="Quantity" type="Label" parent="Column"]
+unique_name_in_owner = true
+text = "0 / 1"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22

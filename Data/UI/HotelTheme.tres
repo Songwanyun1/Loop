@@ -1,0 +1,185 @@
+[gd_resource type="Theme" format=3 uid="uid://dxpi45fwhkcsk"]
+
+[sub_resource type="StyleBoxFlat" id="disabled"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.12549, 0.1451, 0.13333, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.21176, 0.24314, 0.20784, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.15686, 0.18431, 0.16078, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.87843, 0.76863, 0.5451, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.22353, 0.26275, 0.21961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70196, 0.67059, 0.51373, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="button"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.15686, 0.18431, 0.16078, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38431, 0.40784, 0.32941, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.30196, 0.31765, 0.23529, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.81961, 0.74118, 0.52549, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="track"]
+content_margin_left = 4.0
+content_margin_top = 9.0
+content_margin_right = 4.0
+content_margin_bottom = 9.0
+bg_color = Color(0.18824, 0.22353, 0.18431, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38431, 0.40784, 0.32941, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 24.0
+content_margin_top = 9.0
+content_margin_right = 24.0
+content_margin_bottom = 9.0
+bg_color = Color(0.09804, 0.11765, 0.1098, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.39608, 0.41961, 0.35686, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+content_margin_left = 0.0
+content_margin_top = 9.0
+content_margin_right = 0.0
+content_margin_bottom = 9.0
+bg_color = Color(0.77647, 0.7451, 0.62745, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.56078, 0.52549, 0.42745, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="SystemFont" id="Font"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC")
+
+[resource]
+default_font = SubResource("Font")
+default_font_size = 20
+Button/colors/font_color = Color(0.9, 0.88, 0.79, 1)
+Button/colors/font_disabled_color = Color(0.43, 0.47, 0.41, 1)
+Button/colors/font_focus_color = Color(0.9, 0.88, 0.79, 1)
+Button/colors/font_hover_color = Color(0.9, 0.88, 0.79, 1)
+Button/colors/font_pressed_color = Color(0.9, 0.88, 0.79, 1)
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("hover")
+Button/styles/normal = SubResource("button")
+Button/styles/pressed = SubResource("pressed")
+CheckButton/colors/font_color = Color(0.9, 0.88, 0.79, 1)
+CheckButton/colors/font_disabled_color = Color(0.43, 0.47, 0.41, 1)
+CheckButton/colors/font_focus_color = Color(0.9, 0.88, 0.79, 1)
+CheckButton/colors/font_hover_color = Color(0.9, 0.88, 0.79, 1)
+CheckButton/colors/font_pressed_color = Color(0.9, 0.88, 0.79, 1)
+CheckButton/styles/disabled = SubResource("disabled")
+CheckButton/styles/focus = SubResource("focus")
+CheckButton/styles/hover = SubResource("hover")
+CheckButton/styles/normal = SubResource("button")
+CheckButton/styles/pressed = SubResource("pressed")
+Feedback/colors/failure = Color(0.92, 0.63, 0.54, 1)
+Feedback/colors/product = Color(0.84, 0.76, 0.56, 1)
+Feedback/colors/success = Color(0.66, 0.81, 0.67, 1)
+HSlider/styles/grabber_area = SubResource("pressed")
+HSlider/styles/grabber_area_highlight = SubResource("hover")
+HSlider/styles/slider = SubResource("track")
+Label/colors/font_color = Color(0.9, 0.88, 0.79, 1)
+OptionButton/colors/font_color = Color(0.9, 0.88, 0.79, 1)
+OptionButton/colors/font_disabled_color = Color(0.43, 0.47, 0.41, 1)
+OptionButton/colors/font_focus_color = Color(0.9, 0.88, 0.79, 1)
+OptionButton/colors/font_hover_color = Color(0.9, 0.88, 0.79, 1)
+OptionButton/colors/font_pressed_color = Color(0.9, 0.88, 0.79, 1)
+OptionButton/styles/disabled = SubResource("disabled")
+OptionButton/styles/focus = SubResource("focus")
+OptionButton/styles/hover = SubResource("hover")
+OptionButton/styles/normal = SubResource("button")
+OptionButton/styles/pressed = SubResource("pressed")
+Panel/styles/panel = SubResource("panel")
+PanelContainer/styles/panel = SubResource("panel")
+Paper/base_type = &"Panel"
+Paper/styles/panel = SubResource("paper")
+PaperLabel/base_type = &"Label"
+PaperLabel/colors/font_color = Color(0.22, 0.23, 0.18, 1)
+ProductCard/base_type = &"PanelContainer"
+ProductCard/styles/panel = SubResource("pressed")
+RichTextLabel/colors/default_color = Color(0.9, 0.88, 0.79, 1)
+SelectedButton/base_type = &"Button"
+SelectedButton/styles/normal = SubResource("pressed")

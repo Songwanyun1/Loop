@@ -1,5 +1,98 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://Scenes/Rooms/BaseRoom.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/World/Door.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Items/ItemPickup.tscn" id="3"]
 
-[node name="Room401" instance=ExtResource("1_base")]
+[ext_resource type="Script" path="res://Scripts/World/ReferenceProp.gd" id="layout_prop"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Rooms/room_401.png" id="environment_art"]
+
+[ext_resource type="Texture2D" path="res://Art/Imported/Props/tv.png" id="tv_art"]
+
+[node name="Room" instance=ExtResource("1")]
+room_id = &"room_401"
+display_name = "401 客房"
+reference_layout = true
+background_texture = ExtResource("environment_art")
+floor_number = 4
+
+[node name="FromCorridor" type="Marker2D" parent="SpawnPoints" index="1"]
+position = Vector2(240, 520)
+
+[node name="ToCorridor" parent="Passages" index="0" instance=ExtResource("2")]
+position = Vector2(140, 520)
+passage_id = &"door_room_401"
+display_name = "4楼走廊"
+target_room_id = &"corridor_4"
+target_spawn_id = &"From401"
+
+[node name="Item0" parent="Contents" index="0" instance=ExtResource("3")]
+position = Vector2(900, 520)
+instance_id = &"sheet_401"
+type_id = &"bedsheet"
+
+[node name="Item1" parent="Contents" index="1" instance=ExtResource("3")]
+position = Vector2(600, 520)
+instance_id = &"pills_401"
+type_id = &"painkillers"
+
+[node name="Default" parent="SpawnPoints" index="0"]
+position = Vector2(900, 520)
+
+[node name="LayoutPoints" type="Node2D" parent="."]
+
+[node name="wardrobe" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1630, 520)
+
+[node name="search0" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1320, 520)
+
+[node name="search1" type="Marker2D" parent="LayoutPoints"]
+position = Vector2(1630, 520)
+
+[node name="LayoutProp0" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(600, 520)
+script = ExtResource("layout_prop")
+kind = "nightstand"
+prop_size = Vector2(100, 75)
+linked_nodes = Array[NodePath]([NodePath("../Item1")])
+
+[node name="LayoutProp1" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 520)
+script = ExtResource("layout_prop")
+kind = "bed"
+prop_size = Vector2(260, 95)
+linked_nodes = Array[NodePath]([NodePath("../Item0")])
+
+[node name="LayoutProp2" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(900, 340)
+script = ExtResource("layout_prop")
+kind = "window"
+prop_size = Vector2(260, 180)
+
+[node name="LayoutProp3" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(430, 300)
+script = ExtResource("layout_prop")
+kind = "picture"
+prop_size = Vector2(100, 70)
+
+[node name="LayoutProp4" type="Node2D" parent="Contents"]
+visible = false
+position = Vector2(1320, 520)
+script = ExtResource("layout_prop")
+kind = "cabinet"
+prop_size = Vector2(180, 95)
+linked_nodes = Array[NodePath]([NodePath("../../LayoutPoints/search0")])
+
+[node name="LayoutProp5" type="Node2D" parent="Contents"]
+visible = true
+position = Vector2(1320, 370)
+script = ExtResource("layout_prop")
+kind = "tv"
+prop_size = Vector2(135, 100)
+texture = ExtResource("tv_art")

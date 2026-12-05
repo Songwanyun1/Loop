@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/AlarmDial.gd" id="dial"]
+
+[node name="Alarm" type="VBoxContainer"]
+unique_name_in_owner = true
+theme_override_constants/separation = 12
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Heading" type="Label" parent="."]
+unique_name_in_owner = true
+text = "设置实体闹钟"
+theme_override_font_sizes/font_size = 30
+autowrap_mode = 2
+
+
+[node name="Dial" type="Control" parent="."]
+unique_name_in_owner = true
+script = ExtResource("dial")
+custom_minimum_size = Vector2(128, 128)
+size_flags_horizontal = 4
+
+[node name="Instructions" type="Label" parent="."]
+unique_name_in_owner = true
+text = "响铃延时（秒） · 确认后开始计时"
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+
+
+[node name="Value" type="SpinBox" parent="."]
+unique_name_in_owner = true
+min_value = 1.0
+max_value = 60.0
+value = 8.0
+custom_minimum_size = Vector2(0, 48)
+
+[node name="Presets" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+theme_override_constants/separation = 14
+alignment = 1
+
+
+[node name="Preset3" type="Button" parent="Presets"]
+unique_name_in_owner = true
+text = "3秒"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+metadata/seconds = 3
+
+[node name="Preset8" type="Button" parent="Presets"]
+unique_name_in_owner = true
+text = "8秒"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+metadata/seconds = 8
+
+[node name="Preset15" type="Button" parent="Presets"]
+unique_name_in_owner = true
+text = "15秒"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+metadata/seconds = 15
+
+[node name="Preset30" type="Button" parent="Presets"]
+unique_name_in_owner = true
+text = "30秒"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+metadata/seconds = 30
+
+[node name="Confirm" type="Button" parent="."]
+unique_name_in_owner = true
+text = "确认定时 [Enter]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+
+
+[node name="Cancel" type="Button" parent="."]
+unique_name_in_owner = true
+text = "取消 [Esc]"
+custom_minimum_size = Vector2(0, 42)
+size_flags_horizontal = 3
+

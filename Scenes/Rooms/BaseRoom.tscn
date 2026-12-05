@@ -1,35 +1,46 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://3cy41lyldnlw"]
 
-[ext_resource type="Script" path="res://Scripts/World/Room.gd" id="1"]
+[ext_resource type="Script" uid="uid://c4jjdtryrath5" path="res://Scripts/World/Room.gd" id="1"]
 
-[node name="BaseRoom" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6umic"]
+size = Vector2(1984, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ln01"]
+size = Vector2(32, 1040)
+
+[node name="BaseRoom" type="Node2D" unique_id=1018932960]
 script = ExtResource("1")
+background_floor_ratio = 0.86
 
-[node name="Geometry" type="Node2D" parent="."]
+[node name="Geometry" type="Node2D" parent="." unique_id=961783871]
 
-[node name="Floor" type="StaticBody2D" parent="Geometry"]
-collision_layer = 1
+[node name="Floor" type="StaticBody2D" parent="Geometry" unique_id=940901313]
+position = Vector2(960, 600)
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/Floor" unique_id=1282470379]
+position = Vector2(0, 0)
+shape = SubResource("RectangleShape2D_6umic")
 
-[node name="LeftWall" type="StaticBody2D" parent="Geometry"]
-collision_layer = 1
+[node name="LeftWall" type="StaticBody2D" parent="Geometry" unique_id=999163195]
+position = Vector2(-16, 360)
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/LeftWall" unique_id=1690882358]
+shape = SubResource("RectangleShape2D_5ln01")
 
-[node name="RightWall" type="StaticBody2D" parent="Geometry"]
-collision_layer = 1
+[node name="RightWall" type="StaticBody2D" parent="Geometry" unique_id=2111337089]
+position = Vector2(1936, 360)
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Geometry/RightWall" unique_id=1700282417]
+shape = SubResource("RectangleShape2D_5ln01")
 
-[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=210222700]
 
-[node name="Default" type="Marker2D" parent="SpawnPoints"]
+[node name="Default" type="Marker2D" parent="SpawnPoints" unique_id=1433508083]
 position = Vector2(300, 520)
 
-[node name="Passages" type="Node2D" parent="."]
+[node name="Passages" type="Node2D" parent="." unique_id=1559186484]
 
-[node name="Contents" type="Node2D" parent="."]
+[node name="Contents" type="Node2D" parent="." unique_id=957900088]

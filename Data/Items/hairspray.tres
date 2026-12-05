@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"hairspray"
+display_name = "发胶喷雾"
+description = "一手拿发胶，另一手拿打火机，长按 E 喷火。共3次。"
+use_kind = &"flame"
+use_seconds = 0.6
+max_uses = 3

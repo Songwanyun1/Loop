@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+
+[ext_resource type="Texture2D" path="res://Art/UI/Crafting/beam.svg" id="craft_icon"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"beam"
+display_name = "支撑木梁"
+description = "双手携带。可制成长矛。拆除对楼梯的影响由机关接入。"
+use_kind = &"external"
+use_seconds = 0
+two_handed = true
+pending_system = "楼梯拆除与长矛合成"
+
+icon_texture = ExtResource("craft_icon")

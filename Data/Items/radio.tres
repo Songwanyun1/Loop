@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://d3jlxmvq78kne"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ch4hsta840f1o" path="res://Art/Imported/Props/radio.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"radio"
+display_name = "收音机"
+description = "手持按 E 开启或关闭；开启后放在地上持续发声20秒。"
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"radio"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HotelItemDefinition" format=3 uid="uid://d02uc8xecm8wq"]
+
+[ext_resource type="Script" uid="uid://biydohojbkx4w" path="res://Scripts/Items/ItemDefinition.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cfuoqdyx14ymx" path="res://Art/Imported/Props/alarm.png" id="imported_art"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"alarm"
+display_name = "实体闹钟"
+description = "拿在手上按E设置1–60秒延时，响铃持续20秒。设置界面暂停时间，换房后继续计时。死亡回403并取消响铃任务，钟面累计时间保留。"
+return_to_403 = true
+preview_texture = ExtResource("imported_art")
+world_texture = ExtResource("imported_art")
+hand_texture = ExtResource("imported_art")
+icon_texture = ExtResource("imported_art")
+use_kind = &"external"
+pending_system = "墙洞传物与怪物循声调查"
